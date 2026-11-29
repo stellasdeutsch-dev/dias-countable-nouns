@@ -839,18 +839,87 @@ footer .in>span{color:var(--mute)}
 .after5 b{font-size:17px;color:var(--navy)}
 .after5 p{font-size:14px;color:var(--ink2)}
 .finalcta{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-radius:8px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:var(--sh2)}
-@media (min-width:860px){.finalcta{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.finalcta figure{margin:0;min-height:320px}
-.finalcta img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
-@media (max-width:859px){.finalcta figure{aspect-ratio:4/3}}
-@media (min-width:600px) and (max-width:859px){.finalcta figure{aspect-ratio:16/9}}
+@media (min-width:600px){.finalcta{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+@media (min-width:1000px){.finalcta{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+/* Dias photo: frame keeps the photo's own 3:4, nothing is cut */
+.finalcta figure{margin:0;aspect-ratio:3/4;align-self:start}
+.finalcta img{width:100%;height:100%;object-fit:cover;display:block}
 .fc-txt{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-@media (min-width:860px){.fc-txt{padding:48px}}
+@media (min-width:860px){.fc-txt{padding:48px 56px}}
 .fc-txt h3{color:#fff;font-size:clamp(28px,3.4vw,40px)}
 .fc-txt p{color:#D5DCEB}
 .fc-txt .fc-big{font-size:20px;color:#fff;font-weight:600}
 .fc-txt .hl-num{color:#FFC48E}
 .fc-txt .waline{color:#C9D3E6}.fc-txt .waline:hover{color:#fff}
+/* ===== upgrade: rhythm, surfaces, press feedback, motion details ===== */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
+.sec{padding:76px 0}
+@media (min-width:900px){.sec{padding:120px 0}}
+.sechead{margin-bottom:44px}
+@media (min-width:900px){.sechead{margin-bottom:56px}}
+.sub{font-size:15px;letter-spacing:0;text-transform:none;color:var(--mute);font-weight:500;margin-top:10px}
+/* buttons: neutral shadow, arrow nudge, press */
+.btn{box-shadow:0 10px 24px rgba(31,42,76,.14);transition:translate .3s var(--eo),scale .16s var(--eo),background-color .2s ease,box-shadow .3s var(--eo)}
+.btn:hover{box-shadow:0 16px 32px rgba(31,42,76,.18)}
+.btn.ghost:hover{box-shadow:var(--sh2)}
+.btn .ic{transition:translate .3s var(--eo)}
+.btn:hover .ic{translate:3px 0}
+.pill,.opt,.chip,.wchip,.popts button,.seg button,.steps button,.menu-btn,.xbtn{transition-property:translate,scale,background-color,color,box-shadow;transition-duration:.22s;transition-timing-function:var(--eo)}
+.btn:active,.pill:active,.chip:active,.opt:not([disabled]):active,.seg button:active,.steps button:active,.popts button:active,.wchip:active,.menu-btn:active,.xbtn:active,.pair:active,.fc:active{scale:.97}
+/* cards: one hover language everywhere */
+.card{transition:translate .35s var(--eo),box-shadow .35s var(--eo),background-color .3s ease,scale .16s var(--eo)}
+.card:hover{box-shadow:var(--sh2)}
+.card.hov:hover,a.card:hover{translate:0 -4px}
+.card .it{transition:background-color .25s ease,color .25s ease}
+.card:hover>.it,.card:hover>.row>.it,.card:hover>.who>.it{background:var(--blue);color:#fff}
+.slate:hover>.it,.orange:hover>.it{background:#fff;color:var(--navy)}
+.stop b{transition:scale .35s var(--eo),color .2s ease}
+.stop:hover b{scale:1.12;color:var(--navy)}
+.bw,.phones .phone,.dv,.wd2,.rung{transition:translate .35s var(--eo),box-shadow .35s var(--eo),background-color .35s ease,color .35s ease}
+.rung:hover{box-shadow:var(--sh2)}
+.bignum{transition:translate .35s var(--eo)}
+.bignum:hover{translate:0 -3px}
+/* ladder: connector line through the check circles */
+.ladder{position:relative}
+.ladline{position:absolute;left:0;top:0;width:0;height:0;z-index:1;background:var(--sll);border-radius:3px;pointer-events:none}
+.ladline.v{z-index:0}
+.ladline i{display:block;width:100%;height:100%;border-radius:inherit;background:var(--or);transform-origin:0 0}
+.rung .chk{z-index:2;transition:background-color .3s ease,color .3s ease,scale .45s var(--eo)}
+.rung:not(.lit) .chk{background:#fff;color:#C3CAD8;scale:.82;box-shadow:0 0 0 5px #fff,inset 0 0 0 2px var(--sll)}
+.rung .lv i{transition:background-color .3s ease}
+.rung .lv i:nth-child(2){transition-delay:.06s}.rung .lv i:nth-child(3){transition-delay:.12s}.rung .lv i:nth-child(4){transition-delay:.18s}
+/* table marks */
+.atab .mk{display:inline-block}
+/* speaker: press + equalizer while the phrase plays */
+.say{position:relative;transition:background-color .2s ease,color .2s ease,scale .16s var(--eo)}
+.say:active{scale:.92}
+.say .ic,.say .eq{transition:opacity .3s cubic-bezier(.2,0,0,1),scale .3s cubic-bezier(.2,0,0,1),filter .3s cubic-bezier(.2,0,0,1)}
+.say .eq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.5px;opacity:0;scale:.25;filter:blur(4px);pointer-events:none}
+.say .eq i{display:block;width:3px;height:15px;border-radius:2px;background:currentColor;transform:scaleY(.35)}
+.say.on .ic{opacity:0;scale:.25;filter:blur(4px)}
+.say.on .eq{opacity:1;scale:1;filter:none}
+.say.on .eq i{animation:eqb .8s ease-in-out infinite}
+.say.on .eq i:nth-child(2){animation-delay:-.27s}.say.on .eq i:nth-child(3){animation-delay:-.53s}
+@keyframes eqb{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+/* split headings: room for descenders and Cyrillic marks inside the mask */
+.wd-mask{padding:.12em 0 .16em;margin:-.12em 0 -.16em}
+/* Dias photos: the frame keeps the photo's own 3:4 */
+.author{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.author{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}}
+@media (min-width:1000px){.author{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}}
+.aphoto img{aspect-ratio:3/4;object-fit:cover}
+.dframe{aspect-ratio:auto}
+.dframe img{height:auto;aspect-ratio:3/4}
+/* layout fixes seen on screenshots */
+.btn{text-wrap:balance}
+.sechead .ttl .hobj{max-height:110px;width:auto;max-width:150px}
+@media (min-width:900px){.sechead .ttl .hobj{max-height:130px;max-width:160px}}
+@media (min-width:641px){.bulbcard{min-height:170px}.bulbcard .obj{width:min(28%,260px)}}
+@media (min-width:1000px){.shots .big{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){
+  .say .eq i:nth-child(1),.say .eq i:nth-child(3){transform:scaleY(.6)}
+  .say .eq i:nth-child(2){transform:scaleY(1)}
+}
 
 /* reveal fallback */
 .rv{transition:translate .6s ease}
@@ -862,6 +931,7 @@ html:not(.gs) .rv.in{translate:0 0}
 }
 </style>
 
+<script src="media/voice/voice.js?v=1garyz7"></script>
 </head>
 <body>
 
@@ -994,7 +1064,7 @@ html:not(.gs) .rv.in{translate:0 0}
 <header class="hdr" id="hdr">
   <div class="wrap in">
     <a class="logo" href="#top" aria-label="Наверх"><span class="dlogo" aria-hidden="true">D</span><span>Dias English</span></a>
-    <div class="cur" id="curSec">Countable и uncountable</div>
+    <div class="cur" id="curSec">Countable и uncountable</div>
     <div class="sp"></div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><svg class="ic"><use href="#i-menu"/></svg>Разделы</button>
   </div>
@@ -1018,11 +1088,11 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="hgrid">
       <div class="hcol-r">
-        <h1 class="split">Можно посчитать? <span class="sl">Countable</span> и uncountable</h1>
+        <h1 class="split">Можно посчитать? <span class="sl">Countable</span> и uncountable</h1>
         <p class="sub">Гайд Dias English · A1 → B1 · 8 минут</p>
-        <p class="lede">В баре в Риме я заказываю <span lang="en" class="de">two coffees</span>, и бариста всё понимает. А в письме преподавателю написал <span lang="en" class="de">some advices</span>, и s обвели красным. Одна буква. Разберём, когда её можно ставить.</p>
+        <p class="lede">В баре в Риме я заказываю <span lang="en" class="de">two coffees</span>, и бариста всё понимает. А в письме преподавателю написал <span lang="en" class="de">some advices</span>, и s обвели красным. Одна буква. Разберём, когда её можно ставить.</p>
         <div class="card flipcard rv" id="portrait">
-          <div class="who"><span class="it"><svg class="ic"><use href="#i-coffee"/></svg></span><div><b>Bar in Rome</b><div class="mute" style="font-size:14px">Бар в Риме, утро</div></div><button class="say" data-say-from="#pLine" aria-label="Озвучить" style="margin-left:auto"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+          <div class="who"><span class="it"><svg class="ic"><use href="#i-coffee"/></svg></span><div><b>Bar in Rome</b><div class="mute" style="font-size:14px">Бар в Риме, утро</div></div><button class="say" data-say-from="#pLine" aria-label="Озвучить" style="margin-left:auto"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
           <div class="line" id="pLine" lang="en">Can I have <span class="flipw"><span class="flip" id="pWord">a coffee</span></span>?</div>
           <div class="ru" id="pRu">Можно мне кофе? Одну чашку.</div>
           <div class="chips" id="pChips" lang="en">
@@ -1036,15 +1106,15 @@ html:not(.gs) .rv.in{translate:0 0}
         </div>
         <div class="btns">
           <a class="btn" href="#s-why">Начать разбор<svg class="ic"><use href="#i-infinity"/></svg></a>
-          <a class="btn ghost" href="#s-practice">Сразу к упражнениям</a>
+          <a class="btn ghost" href="#s-practice">Сразу к упражнениям</a>
         </div>
       </div>
-      <div class="hcol-c rv"><span class="ring" aria-hidden="true"></span><figure class="dframe"><img src="media/dias-IMG_8898-3.webp" alt="Диас с чашкой капучино в баре в Риме" width="900" height="1200"></figure></div>
+      <div class="hcol-c rv"><span class="ring" aria-hidden="true"></span><figure class="dframe"><img src="media/dias-IMG_8898-3.webp" alt="Диас с чашкой капучино в баре в Риме" width="1200" height="1600" fetchpriority="high"></figure></div>
       <div class="hcol-l">
-        <div class="bignum rv"><b>60+</b><span>английских примеров<br>с озвучкой</span></div>
-        <div class="card objcard rv"><p class="t">Озвучка<br><b>у каждого примера</b></p><span class="num">[1]</span><img class="obj" src="media/o-mic.webp" alt="Микрофон" loading="lazy" decoding="async"></div>
+        <div class="bignum rv"><b>60+</b><span>английских примеров<br>с озвучкой</span></div>
+        <div class="card objcard rv"><p class="t">Озвучка<br><b>у каждого примера</b></p><span class="num">[1]</span><img class="obj" src="media/o-mic.webp" alt="Микрофон" loading="lazy" decoding="async"></div>
         <div class="card objcard slate rv"><p class="t">9 категорий<br><b>того, что не считается</b></p><span class="num">[2]</span><img class="obj tall" src="media/o-milk.webp" alt="Стакан молока" loading="lazy" decoding="async"></div>
-        <div class="card objcard rv"><p class="t">Слова-хамелеоны<br><b>iron и an iron</b></p><span class="num">[3]</span><img class="obj" src="media/o-iron.webp" alt="Утюг" loading="lazy" decoding="async"></div>
+        <div class="card objcard rv"><p class="t">Слова-хамелеоны<br><b>iron и an iron</b></p><span class="num">[3]</span><img class="obj" src="media/o-iron.webp" alt="Утюг" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </div>
@@ -1055,9 +1125,9 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="chatbox">
       <div>
-        <h2 class="split">Началось всё с <span class="sl">одной буквы s</span></h2>
+        <h2 class="split">Началось всё с <span class="sl">одной буквы s</span></h2>
         <div class="storytxt" style="margin-top:22px">
-          <p>Пишу письмо преподавателю в Sapienza. Хочу пару советов по эссе. Пишу: <span lang="en" class="de">Could you give me some advices?</span> Отправляю. Доволен собой.</p>
+          <p>Пишу письмо преподавателю в Sapienza. Хочу пару советов по эссе. Пишу: <span lang="en" class="de">Could you give me some advices?</span> Отправляю. Доволен собой.</p>
           <p>Ответ приходит через час. Про эссе ни слова. Одна строчка.</p>
         </div>
         <div class="quote rv">
@@ -1069,17 +1139,17 @@ html:not(.gs) .rv.in{translate:0 0}
           <button class="say" data-say="Advice is uncountable. Some advice, please." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button>
         </div>
         <div class="storytxt" style="margin-top:20px">
-          <p>Вот так. Профессор в Риме бесплатно провёл мне урок грамматики. Ещё и вежливо.</p>
+          <p>Вот так. Профессор в Риме бесплатно провёл мне урок грамматики. Ещё и вежливо.</p>
           <p><b>Расскажу, чтобы вам такое письмо не пришло.</b></p>
         </div>
       </div>
       <div class="chat" id="chat" aria-label="Переписка с преподавателем">
         <div class="msg"><span class="av"><svg class="ic"><use href="#i-graduation-cap"/></svg></span><div class="bub" lang="en">Any questions about the essay?<small lang="ru">Есть вопросы по эссе?</small></div><button class="say" data-say="Any questions about the essay?" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
         <div class="msg me"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span><div class="bub" lang="en">Yes, I need some advices.<small lang="ru">Да, мне нужны советы.</small></div></div>
-        <div class="msg"><span class="av"><svg class="ic"><use href="#i-graduation-cap"/></svg></span><div class="bub" lang="en">Some advice. No s.<small lang="ru">Some advice. Без s.</small></div><button class="say" data-say="Some advice. No s." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+        <div class="msg"><span class="av"><svg class="ic"><use href="#i-graduation-cap"/></svg></span><div class="bub" lang="en">Some advice. No s.<small lang="ru">Some advice. Без s.</small></div><button class="say" data-say="Some advice. No s." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
         <div class="msg me react"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span><div class="bub" aria-label="молчание">😐</div></div>
         <div class="msg me"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span><div class="bub" lang="en">Thank you for the informations!<small lang="ru">Спасибо за информацию!</small></div></div>
-        <div class="msg"><span class="av"><svg class="ic"><use href="#i-graduation-cap"/></svg></span><div class="bub" lang="en">Information has no s either.<small lang="ru">У information тоже нет s.</small></div><button class="say" data-say="Information has no s either." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+        <div class="msg"><span class="av"><svg class="ic"><use href="#i-graduation-cap"/></svg></span><div class="bub" lang="en">Information has no s either.<small lang="ru">У information тоже нет s.</small></div><button class="say" data-say="Information has no s either." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -1100,21 +1170,21 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="sechead">
       <div class="ttl"><h2 class="split">Зачем знать, <span class="sl">можно ли посчитать</span></h2><p class="sub">От этого зависят три вещи</p></div>
-      <p class="lede">Countable или uncountable решает, какой артикль ставить, будет ли -s и что говорить: much или many. Ошибся в одном, поехали все три.</p>
+      <p class="lede">Countable или uncountable решает, какой артикль ставить, будет ли -s и что говорить: much или many. Ошибся в одном, поехали все три.</p>
     </div>
     <div class="wgrid">
-      <div class="card objcard orange big rv"><h3>Артикль</h3><div class="de-line" lang="en">an apple · bread</div><p>a и an встают только туда, где можно сказать one. С тем, что не считается, a не бывает.</p><span class="num">[1]</span><img class="obj" src="media/o-apples.webp" alt="Три красных яблока" loading="lazy" decoding="async"></div>
-      <div class="card objcard slate big rv"><h3>Окончание -s</h3><div class="de-line" lang="en">two apples · money</div><p>-s получают только countable. У money, advice и information множественного числа нет совсем.</p><span class="num">[2]</span><img class="obj" src="media/o-coins.webp" alt="Горка золотых монет" loading="lazy" decoding="async"></div>
+      <div class="card objcard orange big rv"><h3>Артикль</h3><div class="de-line" lang="en">an apple · bread</div><p>a и an встают только туда, где можно сказать one. С тем, что не считается, a не бывает.</p><span class="num">[1]</span><img class="obj" src="media/o-apples.webp" alt="Три красных яблока" loading="lazy" decoding="async"></div>
+      <div class="card objcard slate big rv"><h3>Окончание -s</h3><div class="de-line" lang="en">two apples · money</div><p>-s получают только countable. У money, advice и information множественного числа нет совсем.</p><span class="num">[2]</span><img class="obj" src="media/o-coins.webp" alt="Горка золотых монет" loading="lazy" decoding="async"></div>
       <div class="card objcard rv"><span class="it"><svg class="ic"><use href="#i-hash"/></svg></span><h3>Much или many</h3><div class="de-line" lang="en">many questions · much time</div><p>many для того, что считаешь штуками. much для того, что меряешь.</p><span class="num">[3]</span></div>
-      <div class="card objcard rv"><span class="it"><svg class="ic"><use href="#i-briefcase"/></svg></span><h3>Экзамены и собеседования</h3><div class="de-line" lang="en">I have a lot of experience.</div><p>Тему любят вступительные экзамены и интервью. Experience в смысле опыта не считается.</p><span class="num">[4]</span></div>
+      <div class="card objcard rv"><span class="it"><svg class="ic"><use href="#i-briefcase"/></svg></span><h3>Экзамены и собеседования</h3><div class="de-line" lang="en">I have a lot of experience.</div><p>Тему любят вступительные экзамены и интервью. Experience в смысле опыта не считается.</p><span class="num">[4]</span></div>
     </div>
     <h3 style="margin-top:44px">Проверка на три вопроса</h3>
-    <p class="mute" style="margin-top:6px">Листай вниз. Три да подряд, и слово countable.</p>
-    <div class="ladder" id="ladder">
+    <p class="mute" style="margin-top:6px">Листай вниз. Три да подряд, и слово countable.</p>
+    <div class="ladder" id="ladder"><span class="ladline" aria-hidden="true"><i></i></span>
       <div class="rung"><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><div class="lv"><i class="f"></i><i></i><i></i><i></i></div><div class="tline"><span class="big-de" lang="en">one apple</span><button class="say" data-say="one apple" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><span>Можно сказать one? Значит, считается.</span></div>
-      <div class="rung"><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><div class="lv"><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="tline"><span class="big-de" lang="en">two apples</span><button class="say" data-say="two apples" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><span>Есть форма с -s?</span></div>
+      <div class="rung"><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><div class="lv"><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="tline"><span class="big-de" lang="en">two apples</span><button class="say" data-say="two apples" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><span>Есть форма с -s?</span></div>
       <div class="rung"><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><div class="tline"><span class="big-de" lang="en">an apple</span><button class="say" data-say="an apple" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><span>Встаёт a или an?</span></div>
-      <div class="rung"><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="tline"><span class="big-de" lang="en">countable</span><button class="say" data-say="Apple is countable." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><span>Три да. У water на всех трёх нет.</span></div>
+      <div class="rung"><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><div class="lv"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="tline"><span class="big-de" lang="en">countable</span><button class="say" data-say="Apple is countable." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><span>Три да. У water на всех трёх нет.</span></div>
     </div>
   </div>
 </section>
@@ -1123,8 +1193,8 @@ html:not(.gs) .rv.in{translate:0 0}
 <section class="sec rocky" id="s-base" data-name="Пары: штуки и масса" style="background:#F6F8FB"><img class="rock rk-side" src="media/o-rock.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="sechead">
-      <div class="ttl"><img class="obj hobj" src="media/o-bread.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Пары: <span class="sl">штуки</span> и масса</h2><p class="sub">Двенадцать пар</p></div>
-      <p class="lede">Смысл почти один, а грамматика разная. job считается, work нет. Жми переключатель и смотри, как штука превращается в массу.</p>
+      <div class="ttl"><img class="obj hobj" src="media/o-bread.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Пары: <span class="sl">штуки</span> и масса</h2><p class="sub">Двенадцать пар</p></div>
+      <p class="lede">Смысл почти один, а грамматика разная. job считается, work нет. Жми переключатель и смотри, как штука превращается в массу.</p>
     </div>
     <div class="seg" role="group" aria-label="Countable или uncountable">
       <button class="on" data-mode="plus"><svg class="ic"><use href="#i-hash"/></svg>Countable</button>
@@ -1134,17 +1204,17 @@ html:not(.gs) .rv.in{translate:0 0}
     <div class="note rv"><svg class="ic"><use href="#i-lightbulb"/></svg><p>Хочешь посчитать массу, бери её штуку. Советы считаем через <span lang="en" class="de">two suggestions</span>. Мебель через <span lang="en" class="de">three chairs</span>. Так -s встаёт законно.</p></div>
 
     <h3 style="margin:48px 0 6px">9 категорий, которые не считаются</h3>
-    <p class="mute">Все uncountable в одну статью не влезут. Но почти все попадают в одну из этих групп.</p>
+    <p class="mute">Все uncountable в одну статью не влезут. Но почти все попадают в одну из этих групп.</p>
     <div class="catgrid" id="cats">
       <div class="card objcard catobj rv"><h3>Сыпучее</h3><p class="cx" lang="en">salt, pepper, rice, flour, sand</p><button class="say" data-say="salt, pepper, rice, flour, sand" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><img class="obj" src="media/o-rice.webp" alt="Рис в деревянной ложке" loading="lazy" decoding="async"></div>
-      <div class="card objcard catobj slate rv"><h3>Жидкости и газы</h3><p class="cx" lang="en">water, juice, milk, oil, air, smoke</p><button class="say" data-say="water, juice, milk, oil, air, smoke" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><img class="obj tall" src="media/o-milk.webp" alt="Стакан молока" loading="lazy" decoding="async"></div>
+      <div class="card objcard catobj slate rv"><h3>Жидкости и газы</h3><p class="cx" lang="en">water, juice, milk, oil, air, smoke</p><button class="say" data-say="water, juice, milk, oil, air, smoke" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><img class="obj tall" src="media/o-milk.webp" alt="Стакан молока" loading="lazy" decoding="async"></div>
       <div class="card objcard catobj rv"><h3>Продукты</h3><p class="cx" lang="en">meat, cheese, butter, bread</p><button class="say" data-say="meat, cheese, butter, bread" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><img class="obj" src="media/o-bread.webp" alt="Буханка хлеба" loading="lazy" decoding="async"></div>
       <div class="card objcard catobj orange rv"><h3>Материалы</h3><p class="cx" lang="en">silk, cotton, gold, iron, paper, wood</p><button class="say" data-say="silk, cotton, gold, iron, paper, wood" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><img class="obj" src="media/o-gold.webp" alt="Золотые слитки" loading="lazy" decoding="async"></div>
       <div class="card catcard rv"><span class="it"><svg class="ic"><use href="#i-heart"/></svg></span><div><h3>Абстрактное</h3><p class="cx" lang="en">love, success, trust, happiness, luck</p></div><button class="say" data-say="love, success, trust, happiness, luck" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
       <div class="card catcard rv"><span class="it"><svg class="ic"><use href="#i-cloud-snow"/></svg></span><div><h3>Погода</h3><p class="cx" lang="en">weather, snow, heat, ice</p></div><button class="say" data-say="weather, snow, heat, ice" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
       <div class="card catcard rv"><span class="it"><svg class="ic"><use href="#i-pill"/></svg></span><div><h3>Болезни</h3><p class="cx" lang="en">flu, asthma, pneumonia</p></div><button class="say" data-say="flu, asthma, pneumonia" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
       <div class="card catcard rv"><span class="it"><svg class="ic"><use href="#i-trophy"/></svg></span><div><h3>Спорт</h3><p class="cx" lang="en">football, chess, hockey, golf</p></div><button class="say" data-say="football, chess, hockey, golf" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="card catcard rv"><span class="it"><svg class="ic"><use href="#i-flask-conical"/></svg></span><div><h3>Науки и языки</h3><p class="cx" lang="en">chemistry, literature, English, Italian</p></div><button class="say" data-say="chemistry, literature, English, Italian" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+      <div class="card catcard rv"><span class="it"><svg class="ic"><use href="#i-flask-conical"/></svg></span><div><h3>Науки и языки</h3><p class="cx" lang="en">chemistry, literature, English, Italian</p></div><button class="say" data-say="chemistry, literature, English, Italian" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -1154,7 +1224,7 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="sechead">
       <div class="ttl"><h2 class="split">Артикль, -s и <span class="sl">пустота</span></h2><p class="sub">Три формы одной фразы</p></div>
-      <p class="lede">Countable в единственном числе без артикля не ходит. Во множественном артикль уходит, приходит -s. У uncountable нет ни a, ни -s. <span class="e">Окончания</span> на сайте оранжевые, <span class="a">артикли</span> синие.</p>
+      <p class="lede">Countable в единственном числе без артикля не ходит. Во множественном артикль уходит, приходит -s. У uncountable нет ни a, ни -s. <span class="e">Окончания</span> на сайте оранжевые, <span class="a">артикли</span> синие.</p>
     </div>
     <div class="stage rv" id="stage">
       <div class="ghost" lang="en"><span data-g="a">a / an</span><span data-g="s">-s</span><span data-g="0">Ø</span></div>
@@ -1167,7 +1237,7 @@ html:not(.gs) .rv.in{translate:0 0}
       <p class="cap" id="stageCap"></p>
     </div>
 
-    <h3 style="margin:44px 0 16px">Кто с кем дружит</h3>
+    <h3 style="margin:44px 0 16px">Кто с кем дружит</h3>
     <table class="etab atab" id="etab">
       <thead><tr><th>Слово</th><th lang="en">a / an</th><th lang="en">the</th><th lang="en">this / that</th><th lang="en">these / those</th><th>Без артикля</th></tr></thead>
       <tbody>
@@ -1176,7 +1246,7 @@ html:not(.gs) .rv.in{translate:0 0}
         <tr><td class="g"><span class="gw">Uncountable<button class="say" data-say="sugar, the sugar, this sugar" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></span><small lang="en">sugar</small></td><td data-h="a / an" class="n">✗</td><td data-h="the" class="y">✓</td><td data-h="this / that" class="y">✓</td><td data-h="these / those" class="n">✗</td><td data-h="Без артикля" class="y">✓</td></tr>
       </tbody>
     </table>
-    <div class="card objcard bulbcard rv"><p><b>Запоминалка.</b> Хочешь поставить a, спроси себя: можно сказать one? Можно, ставь a: <span lang="en" class="de"><span class="a">a</span> book</span>. Нельзя, ставь some или ничего: <span lang="en" class="de">You shouldn't eat sugar.</span> А <span class="a" lang="en">the</span> дружит со всеми, когда речь о конкретном: <span lang="en" class="de">Please pass me <span class="a">the</span> sugar.</span></p><img class="obj" src="media/o-bulb.webp" alt="Лампочка" loading="lazy" decoding="async"></div>
+    <div class="card objcard bulbcard rv"><p><b>Запоминалка.</b> Хочешь поставить a, спроси себя: можно сказать one? Можно, ставь a: <span lang="en" class="de"><span class="a">a</span> book</span>. Нельзя, ставь some или ничего: <span lang="en" class="de">You shouldn't eat sugar.</span> А <span class="a" lang="en">the</span> дружит со всеми, когда речь о конкретном: <span lang="en" class="de">Please pass me <span class="a">the</span> sugar.</span></p><img class="obj" src="media/o-bulb.webp" alt="Лампочка" loading="lazy" decoding="async"></div>
 
     <div class="card mini rv" data-mini data-say-ok="I need some information.">
       <div class="q">Проверь себя: <span lang="en">I need ___ information.</span></div>
@@ -1198,7 +1268,7 @@ html:not(.gs) .rv.in{translate:0 0}
         <div class="sentence" id="bOut" lang="en"></div>
         <div class="bverd" id="bVerd"></div>
         <div class="ru" id="bRu"></div>
-        <div class="row"><button class="say" id="bSay" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><span style="color:#E6ECF6;font-size:14px">Собери пару и смотри, говорят так или нет.</span></div>
+        <div class="row"><button class="say" id="bSay" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button><span style="color:#E6ECF6;font-size:14px">Собери пару и смотри, говорят так или нет.</span></div>
       </div>
     </div>
   </div>
@@ -1209,7 +1279,7 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="sechead">
       <div class="ttl"><img class="obj hobj" src="media/o-choco.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Как посчитать то, что <span class="sl">не считается</span></h2><p class="sub">Слова-помощники</p></div>
-      <p class="lede">Вино посчитать нельзя. Бутылки вина можно. Берёшь массу, ставишь перед ней упаковку, и масса становится штуками. Угадай упаковку раньше машины.</p>
+      <p class="lede">Вино посчитать нельзя. Бутылки вина можно. Берёшь массу, ставишь перед ней упаковку, и масса становится штуками. Угадай упаковку раньше машины.</p>
     </div>
     <div class="factory">
       <div class="belt rv" id="belt">
@@ -1219,7 +1289,7 @@ html:not(.gs) .rv.in{translate:0 0}
           <div class="slot"><span class="big-de" id="fOut" lang="en">two <span class="e">glasses of</span> water</span><small id="fOutRu">два стакана воды</small></div>
         </div>
         <div class="pick">
-          <p style="font-weight:600;margin-bottom:10px">Выбери массу и угадай упаковку:</p>
+          <p style="font-weight:600;margin-bottom:10px">Выбери массу и угадай упаковку:</p>
           <div class="pills" id="fWords" lang="en"></div>
         </div>
         <div class="ask" id="fAsk">
@@ -1238,7 +1308,7 @@ html:not(.gs) .rv.in{translate:0 0}
     </div>
 
     <h3 style="margin:52px 0 6px">Слова-хамелеоны</h3>
-    <p class="mute">Одно слово, два смысла. Без a это материал или что-то вообще. С a конкретная штука. Тыкай в карточку.</p>
+    <p class="mute">Одно слово, два смысла. Без a это материал или что-то вообще. С a конкретная штука. Тыкай в карточку.</p>
     <div class="grid g2" style="margin-top:20px">
       <div class="card objcard rv"><p class="t"><span lang="en" class="de">iron</span> железо<br><b lang="en">an iron</b> <b>утюг</b></p><span class="num">[1]</span><img class="obj" src="media/o-iron.webp" alt="Утюг" loading="lazy" decoding="async"></div>
       <div class="card objcard slate rv"><p class="t"><span lang="en" class="de">glass</span> стекло<br><b lang="en">glasses</b> <b>очки</b></p><span class="num">[2]</span><img class="obj" src="media/o-glasses.webp" alt="Очки в чёрной оправе" loading="lazy" decoding="async"></div>
@@ -1251,8 +1321,8 @@ html:not(.gs) .rv.in{translate:0 0}
 <section class="sec" id="s-scale" data-name="Few и a few">
   <div class="wrap">
     <div class="sechead">
-      <div class="ttl"><img class="obj hobj" src="media/o-stopwatch.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Few или a few: <span class="or">хватит или нет</span></h2><p class="sub">Мало и немало</p></div>
-      <p class="lede">Одна буква a меняет настроение. few это мало и плохо. a few это мало, но хватит. С тем, что не считается, то же самое, только little. Двигай ползунок.</p>
+      <div class="ttl"><img class="obj hobj" src="media/o-stopwatch.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Few или a few: <span class="or">хватит или нет</span></h2><p class="sub">Мало и немало</p></div>
+      <p class="lede">Одна буква a меняет настроение. few это мало и плохо. a few это мало, но хватит. С тем, что не считается, то же самое, только little. Двигай ползунок.</p>
     </div>
     <div class="scales" id="scales"></div>
   </div>
@@ -1262,8 +1332,8 @@ html:not(.gs) .rv.in{translate:0 0}
 <section class="sec" id="s-idiom" data-name="Кусок, ломтик, плитка" style="background:#F6F8FB">
   <div class="wrap">
     <div class="sechead">
-      <div class="ttl"><img class="obj hobj" src="media/o-coffee.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Кусок, ломтик, плитка: <span class="sl">12 фраз</span></h2><p class="sub">Еда и не только</p></div>
-      <p class="lede">По-русски мы говорим кусок почти про всё. В английском у каждой массы своя упаковка. Переверни карточку.</p>
+      <div class="ttl"><img class="obj hobj" src="media/o-coffee.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Кусок, ломтик, плитка: <span class="sl">12 фраз</span></h2><p class="sub">Еда и не только</p></div>
+      <p class="lede">По-русски мы говорим кусок почти про всё. В английском у каждой массы своя упаковка. Переверни карточку.</p>
     </div>
     <div class="pills" id="idFilter" role="group" aria-label="Фильтр фраз">
       <button class="pill on" data-f="all">Все 12</button>
@@ -1278,18 +1348,18 @@ html:not(.gs) .rv.in{translate:0 0}
 <section class="sec rocky" id="s-trap" data-name="Ловушки"><img class="rock rk-side r" src="media/o-rock.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="sechead trapshead"><div>
-      <div class="ttl"><h2 class="split">Где спотыкаются <span class="or">русскоязычные</span></h2><p class="sub">Как в русском не работает</p></div>
-      <p class="lede">У нас деньги во множественном числе. Кажется, что и money тоже. Логика "как в русском" тут ломается: деньги у нас они, а money у англичан оно.</p></div>
+      <div class="ttl"><h2 class="split">Где спотыкаются <span class="or">русскоязычные</span></h2><p class="sub">Как в русском не работает</p></div>
+      <p class="lede">У нас деньги во множественном числе. Кажется, что и money тоже. Логика "как в русском" тут ломается: деньги у нас они, а money у англичан оно.</p></div>
       <div class="mpanel rv"><img class="mbg" src="media/o-mountain.webp" alt="" aria-hidden="true" loading="lazy">
         <div class="tablet"><div class="scr">
           <div class="tq" lang="en"><span class="x">Money are the problem.</span></div>
           <div class="tq ok" lang="en"><span class="ring2"><svg class="ic"><use href="#i-banknote"/></svg></span>Money is the problem.<button class="say" data-say="Money is the problem." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-          <p class="cap2">Деньги это проблема. Money всегда в единственном числе.</p>
+          <p class="cap2">Деньги это проблема. Money всегда в единственном числе.</p>
         </div></div>
       </div>
     </div>
     <div class="idioms" id="traps"></div>
-    <h3 style="margin:48px 0 6px">Как сказал бы русский и как скажет англичанин</h3>
+    <h3 style="margin:48px 0 6px">Как сказал бы русский и как скажет англичанин</h3>
     <p class="mute">Самые частые кальки. Перевёл дословно, получил ошибку.</p>
     <div class="lanes" id="lanes"></div>
   </div>
@@ -1300,7 +1370,7 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="sechead">
       <div class="ttl"><img class="obj hobj" src="media/o-apples.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Сортировка: <span class="sl">куда положить</span></h2><p class="sub">Проверь чутьё</p></div>
-      <p class="lede">Пятнадцать слов. Для каждого выбери: считается, не считается или бывает и так, и так.</p>
+      <p class="lede">Пятнадцать слов. Для каждого выбери: считается, не считается или бывает и так, и так.</p>
     </div>
     <div class="sorter">
       <div class="card cardq rv" id="sortQ" aria-live="polite">
@@ -1313,7 +1383,7 @@ html:not(.gs) .rv.in{translate:0 0}
       </div>
       <div>
         <div class="bins" lang="en"><div class="bin" data-bin="C"><b>C</b></div><div class="bin" data-bin="U"><b>U</b></div><div class="bin" data-bin="B"><b lang="ru">оба</b></div></div>
-        <div class="note"><svg class="ic"><use href="#i-lightbulb"/></svg><p>Хамелеоны почти всегда еда, напитки и материалы: <span lang="en" class="de">coffee, chicken, paper, glass</span>. Про массу без a, про порцию или вещь с a.</p></div>
+        <div class="note"><svg class="ic"><use href="#i-lightbulb"/></svg><p>Хамелеоны почти всегда еда, напитки и материалы: <span lang="en" class="de">coffee, chicken, paper, glass</span>. Про массу без a, про порцию или вещь с a.</p></div>
       </div>
     </div>
   </div>
@@ -1342,7 +1412,7 @@ html:not(.gs) .rv.in{translate:0 0}
       <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-hash"/></svg></span><p class="f"><span lang="en">a / an</span> <span class="ar">→</span> только одна штука: <span lang="en">a book</span></p></div>
       <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-layers"/></svg></span><p class="f"><span class="e">-s</span> <span class="ar">→</span> только countable: <span lang="en">books</span></p></div>
       <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-droplet"/></svg></span><p class="f"><span lang="en">much, little</span> <span class="ar">→</span> масса. <span lang="en">many, few</span> <span class="ar">→</span> штуки</p></div>
-      <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-check"/></svg></span><p class="f"><span lang="en">some, a lot of</span> <span class="ar">→</span> подходят к обоим</p></div>
+      <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-check"/></svg></span><p class="f"><span lang="en">some, a lot of</span> <span class="ar">→</span> подходят к обоим</p></div>
       <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-glass-water"/></svg></span><p class="f"><span lang="en">a glass of water, a piece of advice</span> <span class="ar">→</span> посчитать массу</p></div>
       <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-banknote"/></svg></span><p class="f"><span lang="en">money, news, advice, information</span> <span class="ar">→</span> всегда <span lang="en">is</span></p></div>
       <div class="card cs hov rv"><span class="it"><svg class="ic"><use href="#i-coffee"/></svg></span><p class="f"><span lang="en">coffee</span> <span class="ar">→</span> кофе вообще. <span lang="en">a coffee</span> <span class="ar">→</span> чашка</p></div>
@@ -1359,39 +1429,39 @@ html:not(.gs) .rv.in{translate:0 0}
       <div>
         <h2 class="split">Пока проверяешь, <span class="or">разговор ушёл</span></h2>
         <div class="storytxt" style="margin-top:20px">
-          <p>Одногруппник из Испании пишет в чат: <span lang="en" class="de">Any plans for tonight?</span> Простой вопрос.</p>
-          <p>А ты сидишь и перечитываешь ответ три раза. much homework или many homeworks? a или без a?</p>
+          <p>Одногруппник из Испании пишет в чат: <span lang="en" class="de">Any plans for tonight?</span> Простой вопрос.</p>
+          <p>А ты сидишь и перечитываешь ответ три раза. much homework или many homeworks? a или без a?</p>
           <p>Пока проверяешь, они уже договорились без тебя.</p>
-          <p>Правила знаешь кусками: одно из видео, другое из телеграма. Целой картины нет, и непонятно, что учить следующим.</p>
+          <p>Правила знаешь кусками: одно из видео, другое из телеграма. Целой картины нет, и непонятно, что учить следующим.</p>
         </div>
-        <div class="btns"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить доступ · 30 €<svg class="ic"><use href="#i-infinity"/></svg></a></div>
+        <div class="btns"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить доступ · 30 €<svg class="ic"><use href="#i-infinity"/></svg></a></div>
       </div>
       <div class="chat painbox rv" aria-label="Переписка с одногруппником">
         <div class="msg"><span class="av"><svg class="ic"><use href="#i-users"/></svg></span><div class="bub" lang="en">Any plans for tonight?<small lang="ru">Есть планы на вечер?</small></div><button class="say" data-say="Any plans for tonight?" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
         <div class="msg me"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span><div class="bub" lang="en">I have many homeworks… much homework?<small lang="ru">Пишу, стираю, пишу снова.</small></div></div>
-        <div class="msg me"><span class="av"><svg class="ic"><use href="#i-sparkles"/></svg></span><div class="bub" lang="en">Sorry, I have a lot of homework tonight.<small lang="ru">Так отвечаешь сразу, когда тема разобрана: прости, у меня много домашки.</small></div><button class="say" data-say="Sorry, I have a lot of homework tonight." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+        <div class="msg me"><span class="av"><svg class="ic"><use href="#i-sparkles"/></svg></span><div class="bub" lang="en">Sorry, I have a lot of homework tonight.<small lang="ru">Так отвечаешь сразу, когда тема разобрана: прости, у меня много домашки.</small></div><button class="say" data-say="Sorry, I have a lot of homework tonight." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
       </div>
     </div>
 
     <div class="card rv" style="margin-top:34px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
       <span class="it lg"><svg class="ic"><use href="#i-clock"/></svg></span>
-      <p style="flex:1;min-width:220px;font-size:18px">Эту тему ты прошёл примерно за <span class="hl-num">8 минут</span>. На платформе Dias English она тоже есть: <span lang="en">Countable/Uncountable nouns</span> в грамматике A1. А всего там <span class="hl-num">210+</span> гайдов по грамматике.</p>
+      <p style="flex:1;min-width:220px;font-size:18px">Эту тему ты прошёл примерно за <span class="hl-num">8 минут</span>. На платформе Dias English она тоже есть: <span lang="en">Countable/Uncountable nouns</span> в грамматике A1. А всего там <span class="hl-num">210+</span> гайдов по грамматике.</p>
     </div>
 
-    <h3 style="margin:48px 0 6px">Dias English это курс английского в Notion</h3>
-    <p class="mute">Уровни от A0 до C1, у каждого своя дорожная карта по неделям: что учить, в каком порядке и когда проверить себя. Посчитаем, что внутри.</p>
+    <h3 style="margin:48px 0 6px">Dias English это курс английского в Notion</h3>
+    <p class="mute">Уровни от A0 до C1, у каждого своя дорожная карта по неделям: что учить, в каком порядке и когда проверить себя. Посчитаем, что внутри.</p>
     <div class="stats" style="margin-top:18px">
       <div class="card stat hov rv"><b><span class="count" data-to="210">0</span>+</b><span>гайдов по грамматике</span></div>
-      <div class="card stat hov rv"><b><span class="count" data-to="170">0</span>+</b><span>гайдов по лексике с озвучкой и проверкой от ИИ</span></div>
-      <div class="card stat hov rv"><b><span class="count" data-to="700">0</span>+</b><span>материалов в архиве: книги, фильмы, аудио, экзамены</span></div>
+      <div class="card stat hov rv"><b><span class="count" data-to="170">0</span>+</b><span>гайдов по лексике с озвучкой и проверкой от ИИ</span></div>
+      <div class="card stat hov rv"><b><span class="count" data-to="700">0</span>+</b><span>материалов в архиве: книги, фильмы, аудио, экзамены</span></div>
       <div class="card stat hov rv"><b><span class="count" data-to="30">0</span> €</b><span>один раз, доступ навсегда</span></div>
     </div>
 
     <h3 style="margin:48px 0 6px">Тебе больше не надо решать, что учить сегодня</h3>
-    <p class="mute">Открываешь карту, а там уже написано. Карта рассчитана на 45-60 минут в день, и каждый день из трёх кусков.</p>
+    <p class="mute">Открываешь карту, а там уже написано. Карта рассчитана на 45-60 минут в день, и каждый день из трёх кусков.</p>
     <div class="daybar" id="daybar" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
     <div class="daylegend">
-      <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-book-open"/></svg></span><div><b>10 минут</b><p>слова по темам, с картинками и озвучкой</p></div></div>
+      <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-book-open"/></svg></span><div><b>10 минут</b><p>слова по темам, с картинками и озвучкой</p></div></div>
       <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-puzzle"/></svg></span><div><b>25-30 минут</b><p>одна тема грамматики, как эта про countable</p></div></div>
       <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-headphones"/></svg></span><div><b>10-15 минут</b><p>слушание: видео, подкаст или диалог по уровню</p></div></div>
     </div>
@@ -1404,31 +1474,31 @@ html:not(.gs) .rv.in{translate:0 0}
       <div class="wd2 pr"><span>Сб</span><svg class="ic"><use href="#i-mic"/></svg><small>практика</small></div>
       <div class="wd2 rs"><span>Вс</span><svg class="ic"><use href="#i-moon"/></svg><small>отдых</small></div>
     </div>
-    <p class="weeknote"><svg class="ic"><use href="#i-sprout"/></svg><span>5 дней учёбы, 1 день практики, 1 день отдыха. Отдых стоит в плане, так что выходной это не срыв. Отстал, растяни этап на неделю, карта от этого не ломается.</span></p>
+    <p class="weeknote"><svg class="ic"><use href="#i-sprout"/></svg><span>5 дней учёбы, 1 день практики, 1 день отдыха. Отдых стоит в плане, так что выходной это не срыв. Отстал, растяни этап на неделю, карта от этого не ломается.</span></p>
 
     <h3 style="margin:48px 0 6px">Что ещё внутри, кроме гайдов</h3>
     <p class="mute">Всё, что обычно ищешь по десяти вкладкам, лежит на странице уровня.</p>
     <div class="grid g3 inside" style="margin-top:18px">
-      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-message-circle"/></svg></span><h4>Gemini: ситуации для разговора</h4><p>Диалоги, которые разыгрываешь вслух, в том числе с ИИ. Никто не смотрит, ошибаться можно.</p><div class="pchips"><span><svg class="ic"><use href="#i-shopping-cart"/></svg>магазин</span><span><svg class="ic"><use href="#i-receipt-text"/></svg>касса</span><span><svg class="ic"><use href="#i-utensils"/></svg>ресторан</span><span><svg class="ic"><use href="#i-car-taxi-front"/></svg>такси</span><span><svg class="ic"><use href="#i-plane"/></svg>аэропорт</span><span><svg class="ic"><use href="#i-hotel"/></svg>отель</span><span><svg class="ic"><use href="#i-stethoscope"/></svg>врач</span><span><svg class="ic"><use href="#i-pill"/></svg>аптека</span><span><svg class="ic"><use href="#i-landmark"/></svg>банк</span><span><svg class="ic"><use href="#i-undo-2"/></svg>возврат товара</span></div></div>
-      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-notebook-pen"/></svg></span><h4>Lexika: слова по темам</h4><p>Greetings, Family, Food, Jobs, Travel. Слова с картинками, а не список по алфавиту.</p><ul class="plist"><li>200 слов, которые нужно знать</li><li>100 самых употребляемых глаголов</li><li>120 фраз уровня Elementary</li><li>1000 слов</li></ul></div>
-      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-mic"/></svg></span><h4>Навыки, которые обычно пропускают</h4><p>Их нет в большинстве приложений, а в разговоре они решают всё.</p><div class="pchips"><span>произношение через shadowing</span><span>запись себя</span><span>стратегии</span><span>диалог</span><span>медиация</span><span>лестница письма</span></div></div>
-      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-tv"/></svg></span><h4>Подборка по твоему уровню</h4><p>Не надо гуглить, что посмотреть на A2. Уже собрано.</p><div class="pchips"><span><svg class="ic"><use href="#i-play"/></svg>YouTube</span><span><svg class="ic"><use href="#i-podcast"/></svg>подкасты</span><span><svg class="ic"><use href="#i-tv"/></svg>мультфильмы</span><span><svg class="ic"><use href="#i-smartphone"/></svg>приложения</span><span><svg class="ic"><use href="#i-book-open"/></svg>тексты и рассказы</span><span><svg class="ic"><use href="#i-headphones"/></svg>listening-тренажёры</span><span><svg class="ic"><use href="#i-users"/></svg>диалоги</span></div></div>
-      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-badge-check"/></svg></span><h4>Тесты и чек-лист "Я могу"</h4><p>Тест на уровень и тест на подтверждение A1. На каждой контрольной точке тест и чек-лист: этап закрыт, а не "вроде выучил".</p></div>
-      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-chart-no-axes-column-increasing"/></svg></span><h4>Трекеры и бонусы</h4><p>Прямо на странице уровня: заметки, таймер, прогресс-бар, трекер привычек и календарь записей. Плюс отдельная база бонусов на каждом уровне.</p></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-message-circle"/></svg></span><h4>Gemini: ситуации для разговора</h4><p>Диалоги, которые разыгрываешь вслух, в том числе с ИИ. Никто не смотрит, ошибаться можно.</p><div class="pchips"><span><svg class="ic"><use href="#i-shopping-cart"/></svg>магазин</span><span><svg class="ic"><use href="#i-receipt-text"/></svg>касса</span><span><svg class="ic"><use href="#i-utensils"/></svg>ресторан</span><span><svg class="ic"><use href="#i-car-taxi-front"/></svg>такси</span><span><svg class="ic"><use href="#i-plane"/></svg>аэропорт</span><span><svg class="ic"><use href="#i-hotel"/></svg>отель</span><span><svg class="ic"><use href="#i-stethoscope"/></svg>врач</span><span><svg class="ic"><use href="#i-pill"/></svg>аптека</span><span><svg class="ic"><use href="#i-landmark"/></svg>банк</span><span><svg class="ic"><use href="#i-undo-2"/></svg>возврат товара</span></div></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-notebook-pen"/></svg></span><h4>Lexika: слова по темам</h4><p>Greetings, Family, Food, Jobs, Travel. Слова с картинками, а не список по алфавиту.</p><ul class="plist"><li>200 слов, которые нужно знать</li><li>100 самых употребляемых глаголов</li><li>120 фраз уровня Elementary</li><li>1000 слов</li></ul></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-mic"/></svg></span><h4>Навыки, которые обычно пропускают</h4><p>Их нет в большинстве приложений, а в разговоре они решают всё.</p><div class="pchips"><span>произношение через shadowing</span><span>запись себя</span><span>стратегии</span><span>диалог</span><span>медиация</span><span>лестница письма</span></div></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-tv"/></svg></span><h4>Подборка по твоему уровню</h4><p>Не надо гуглить, что посмотреть на A2. Уже собрано.</p><div class="pchips"><span><svg class="ic"><use href="#i-play"/></svg>YouTube</span><span><svg class="ic"><use href="#i-podcast"/></svg>подкасты</span><span><svg class="ic"><use href="#i-tv"/></svg>мультфильмы</span><span><svg class="ic"><use href="#i-smartphone"/></svg>приложения</span><span><svg class="ic"><use href="#i-book-open"/></svg>тексты и рассказы</span><span><svg class="ic"><use href="#i-headphones"/></svg>listening-тренажёры</span><span><svg class="ic"><use href="#i-users"/></svg>диалоги</span></div></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-badge-check"/></svg></span><h4>Тесты и чек-лист "Я могу"</h4><p>Тест на уровень и тест на подтверждение A1. На каждой контрольной точке тест и чек-лист: этап закрыт, а не "вроде выучил".</p></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-chart-no-axes-column-increasing"/></svg></span><h4>Трекеры и бонусы</h4><p>Прямо на странице уровня: заметки, таймер, прогресс-бар, трекер привычек и календарь записей. Плюс отдельная база бонусов на каждом уровне.</p></div>
     </div>
 
-    <h3 style="margin:48px 0 6px">А это uncountable</h3>
-    <p class="mute">То, что не посчитаешь штуками, но получаешь вместе с курсом.</p>
+    <h3 style="margin:48px 0 6px">А это uncountable</h3>
+    <p class="mute">То, что не посчитаешь штуками, но получаешь вместе с курсом.</p>
     <div class="grid g3" style="margin-top:18px">
-      <div class="card traitad hov rv"><span class="it"><svg class="ic"><use href="#i-calendar"/></svg></span><div class="tline"><span class="big-de" lang="en">time</span><button class="say" data-say="time" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><p>Занимаешься, когда удобно. Карта рассчитана на 45-60 минут в день, 5 дней в неделю. Не успел, растяни этап.</p></div>
-      <div class="card traitad hov rv"><span class="it"><svg class="ic"><use href="#i-route"/></svg></span><div class="tline"><span class="big-de" lang="en">progress</span><button class="say" data-say="progress" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><p>Следующий шаг видно на дорожной карте. Отмечаешь галочками, в конце этапа тест: больше 60%, идёшь дальше.</p></div>
-      <div class="card traitad hov rv"><span class="it"><svg class="ic"><use href="#i-infinity"/></svg></span><div class="tline"><span class="big-de" lang="en">access</span><button class="say" data-say="access" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><p>Платишь один раз 30 €. Подписки нет, доступ навсегда. Всё в Notion: на телефоне и ноутбуке.</p></div>
+      <div class="card traitad hov rv"><span class="it"><svg class="ic"><use href="#i-calendar"/></svg></span><div class="tline"><span class="big-de" lang="en">time</span><button class="say" data-say="time" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><p>Занимаешься, когда удобно. Карта рассчитана на 45-60 минут в день, 5 дней в неделю. Не успел, растяни этап.</p></div>
+      <div class="card traitad hov rv"><span class="it"><svg class="ic"><use href="#i-route"/></svg></span><div class="tline"><span class="big-de" lang="en">progress</span><button class="say" data-say="progress" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><p>Следующий шаг видно на дорожной карте. Отмечаешь галочками, в конце этапа тест: больше 60%, идёшь дальше.</p></div>
+      <div class="card traitad hov rv"><span class="it"><svg class="ic"><use href="#i-infinity"/></svg></span><div class="tline"><span class="big-de" lang="en">access</span><button class="say" data-say="access" aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></div><p>Платишь один раз 30 €. Подписки нет, доступ навсегда. Всё в Notion: на телефоне и ноутбуке.</p></div>
     </div>
 
     <div class="grid g2" style="margin-top:34px;align-items:center">
       <div class="card">
         <h3>Три уровня, одна карта</h3>
-        <p class="mute" style="margin:6px 0 20px">Один платёж открывает A0-A1, A2-B1 и B2-C1 навсегда. Не знаешь свой уровень, первый шаг на карте это тест.</p>
+        <p class="mute" style="margin:6px 0 20px">Один платёж открывает A0-A1, A2-B1 и B2-C1 навсегда. Не знаешь свой уровень, первый шаг на карте это тест.</p>
         <div class="levels" id="levels"><div class="lvl"><i style="height:30%"></i><span>A0</span></div><div class="lvl"><i style="height:42%"></i><span>A1</span></div><div class="lvl b"><i style="height:54%"></i><span>A2</span></div><div class="lvl b"><i style="height:66%"></i><span>B1</span></div><div class="lvl c"><i style="height:78%"></i><span>B2</span></div><div class="lvl c"><i style="height:90%"></i><span>C1</span></div></div>
         <div class="lvlgroups three"><span>A0-A1</span><span class="b">A2-B1</span><span class="c">B2-C1</span></div>
       </div>
@@ -1437,17 +1507,17 @@ html:not(.gs) .rv.in{translate:0 0}
 
     <h3 style="margin:48px 0 16px">Как курс выглядит внутри</h3>
     <div class="shots">
-      <figure class="bw rv big" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Грамматика A1</span></div><img loading="lazy" src="media/n-a1-grammar-desktop-01.webp" width="1100" height="688" alt="Список тем грамматики A1 в Notion, среди них Countable/Uncountable nouns"><figcaption>Грамматика A1. Countable/Uncountable nouns тут, рядом с артиклями и some/any</figcaption></figure>
+      <figure class="bw rv big" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Грамматика A1</span></div><img loading="lazy" src="media/n-a1-grammar-desktop-01.webp" width="1100" height="688" alt="Список тем грамматики A1 в Notion, среди них Countable/Uncountable nouns"><figcaption>Грамматика A1. Countable/Uncountable nouns тут, рядом с артиклями и some/any</figcaption></figure>
       <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Дорожная карта</span></div><img loading="lazy" src="media/n-a0-roadmap-desktop-01.webp" width="1100" height="688" alt="Дорожная карта уровня A0-A1"><figcaption>Этапы по неделям. Чек-лист на каждый этап</figcaption></figure>
       <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Главная уровня</span></div><img loading="lazy" src="media/n-a2-hub-desktop-01.webp" width="1100" height="688" alt="Главная страница уровня A2"><figcaption>Главная уровня: навигация, ресурсы, таймер</figcaption></figure>
-      <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Lexika</span></div><img loading="lazy" src="media/n-a0-lexika-desktop-01.webp" width="1100" height="688" alt="Словарь Lexika: слова по темам с картинками"><figcaption>Lexika: слова по темам с картинками</figcaption></figure>
-      <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Gemini</span></div><img loading="lazy" src="media/n-a0-gemini-desktop-01.webp" width="1100" height="688" alt="Ситуации для разговора с ИИ в Gemini"><figcaption>Gemini: ситуации для разговора с ИИ</figcaption></figure>
-      <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Уровень B2-C1</span></div><img loading="lazy" src="media/n-b2-hub-desktop-hero.webp" width="1100" height="688" alt="Главная страница уровня B2-C1"><figcaption>B2-C1: учёба, работа и споры на английском</figcaption></figure>
+      <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Lexika</span></div><img loading="lazy" src="media/n-a0-lexika-desktop-01.webp" width="1100" height="688" alt="Словарь Lexika: слова по темам с картинками"><figcaption>Lexika: слова по темам с картинками</figcaption></figure>
+      <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Gemini</span></div><img loading="lazy" src="media/n-a0-gemini-desktop-01.webp" width="1100" height="688" alt="Ситуации для разговора с ИИ в Gemini"><figcaption>Gemini: ситуации для разговора с ИИ</figcaption></figure>
+      <figure class="bw rv" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>Уровень B2-C1</span></div><img loading="lazy" src="media/n-b2-hub-desktop-hero.webp" width="1100" height="688" alt="Главная страница уровня B2-C1"><figcaption>B2-C1: учёба, работа и споры на английском</figcaption></figure>
     </div>
     <div class="phones">
-      <figure class="phone rv"><img loading="lazy" src="media/m-roadmap.webp" width="540" height="1168" alt="Дорожная карта на телефоне"><figcaption>Дорожная карта с телефона</figcaption></figure>
-      <figure class="phone rv"><img loading="lazy" src="media/m-gemini.webp" width="600" height="1200" alt="Gemini на телефоне"><figcaption>Gemini с телефона</figcaption></figure>
-      <figure class="phone rv"><img loading="lazy" src="media/n-tracker.webp" width="600" height="1299" alt="Трекер и привычки"><figcaption>Трекер и привычки</figcaption></figure>
+      <figure class="phone rv"><img loading="lazy" src="media/m-roadmap.webp" width="540" height="1168" alt="Дорожная карта на телефоне"><figcaption>Дорожная карта с телефона</figcaption></figure>
+      <figure class="phone rv"><img loading="lazy" src="media/m-gemini.webp" width="600" height="1200" alt="Gemini на телефоне"><figcaption>Gemini с телефона</figcaption></figure>
+      <figure class="phone rv"><img loading="lazy" src="media/n-tracker.webp" width="600" height="1299" alt="Трекер и привычки"><figcaption>Трекер и привычки</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1456,20 +1526,20 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="panelbox" style="background:#fff;box-shadow:var(--sh)">
       <div class="author">
-        <figure class="aphoto rv"><img loading="lazy" src="media/dias-IMG_2058.webp" width="1600" height="1200" alt="Диас у окна в Риме с книгой и ноутбуком"><figcaption>Рим, вечер, учёба у окна</figcaption></figure>
+        <figure class="aphoto rv"><img loading="lazy" src="media/dias-IMG_6922.webp" width="1200" height="1600" alt="Диас режет пиццу за столиком в пиццерии"><figcaption>Вечер в пиццерии после учёбы</figcaption></figure>
         <div>
           <div class="ttl"><h2 class="split">Кто <span class="sl">собрал курс</span></h2><p class="sub">Диас, студент Sapienza</p></div>
           <div class="storytxt" style="margin-top:18px">
-            <p>Я Диас. Вырос в ауле Казыгурт, учился в НИШ, сейчас учусь в Sapienza в Риме.</p>
-            <p>Курс я собрал как карту, которой мне самому не хватало: что учить сегодня и что завтра. Уровни идут по порядку, у каждого своя дорожная карта, гайды по темам и проверка в конце этапа.</p>
+            <p>Я Диас. Вырос в ауле Казыгурт, учился в НИШ, сейчас учусь в Sapienza в Риме.</p>
+            <p>Курс я собрал как карту, которой мне самому не хватало: что учить сегодня и что завтра. Уровни идут по порядку, у каждого своя дорожная карта, гайды по темам и проверка в конце этапа.</p>
           </div>
-          <div class="card honest" style="margin-top:20px"><span class="it"><svg class="ic"><use href="#i-info"/></svg></span><div><b>Преподавателя здесь нет</b><p class="mute" style="margin-top:4px">Никто не позвонит и не спросит про домашку. Курс подойдёт тем, кому нужен понятный план: что учить сегодня.</p></div></div>
+          <div class="card honest" style="margin-top:20px"><span class="it"><svg class="ic"><use href="#i-info"/></svg></span><div><b>Преподавателя здесь нет</b><p class="mute" style="margin-top:4px">Никто не позвонит и не спросит про домашку. Курс подойдёт тем, кому нужен понятный план: что учить сегодня.</p></div></div>
         </div>
       </div>
       <div class="lvcards">
-        <div class="card lvcard rv"><span class="lvn">A0-A1</span><p>С нуля до первых диалогов в магазине, кафе и аэропорту.</p><ul><li>Дорожная карта на 16 недель</li><li>Грамматика A0 и A1 по темам</li><li>Лексика и 200 первых слов</li><li>Ситуации с ИИ в Gemini</li></ul></div>
-        <div class="card lvcard slate rv"><span class="lvn">A2-B1</span><p>Говоришь просто и хочешь свободно. Подойдёт перед поступлением и переездом.</p><ul><li>Грамматика A2 и B1 по темам</li><li>Reading, Listening, Speaking, Writing</li><li>Трекер привычек и календарь</li></ul></div>
-        <div class="card lvcard rv"><span class="lvn">B2-C1</span><p>Учёба, работа и споры на английском.</p><ul><li>Грамматика B2 и C1</li><li>Лексика продвинутого уровня</li><li>Четыре навыка отдельными страницами</li></ul></div>
+        <div class="card lvcard rv"><span class="lvn">A0-A1</span><p>С нуля до первых диалогов в магазине, кафе и аэропорту.</p><ul><li>Дорожная карта на 16 недель</li><li>Грамматика A0 и A1 по темам</li><li>Лексика и 200 первых слов</li><li>Ситуации с ИИ в Gemini</li></ul></div>
+        <div class="card lvcard slate rv"><span class="lvn">A2-B1</span><p>Говоришь просто и хочешь свободно. Подойдёт перед поступлением и переездом.</p><ul><li>Грамматика A2 и B1 по темам</li><li>Reading, Listening, Speaking, Writing</li><li>Трекер привычек и календарь</li></ul></div>
+        <div class="card lvcard rv"><span class="lvn">B2-C1</span><p>Учёба, работа и споры на английском.</p><ul><li>Грамматика B2 и C1</li><li>Лексика продвинутого уровня</li><li>Четыре навыка отдельными страницами</li></ul></div>
       </div>
     </div>
   </div>
@@ -1478,18 +1548,18 @@ html:not(.gs) .rv.in{translate:0 0}
 <section class="sec ad" id="s-pick" data-name="С чего начать" style="padding-top:0">
   <div class="wrap">
     <div class="sechead">
-      <div class="ttl"><h2 class="split">С чего начнёшь <span class="or">ты</span></h2><p class="sub">Два вопроса, десять секунд</p></div>
-      <p class="lede">Нажми, что про тебя, и посмотри, куда тебя поставит карта.</p>
+      <div class="ttl"><h2 class="split">С чего начнёшь <span class="or">ты</span></h2><p class="sub">Два вопроса, десять секунд</p></div>
+      <p class="lede">Нажми, что про тебя, и посмотри, куда тебя поставит карта.</p>
     </div>
     <div class="spick card">
-      <div class="pq"><b>Что сейчас с английским?</b><div class="popts" data-q="lvl"><button type="button" data-v="0">Почти с нуля</button><button type="button" data-v="1">Базу знаю, говорю с трудом</button><button type="button" data-v="2">Говорю, но с ошибками</button><button type="button" data-v="3">Хочу учиться и работать на английском</button></div></div>
+      <div class="pq"><b>Что сейчас с английским?</b><div class="popts" data-q="lvl"><button type="button" data-v="0">Почти с нуля</button><button type="button" data-v="1">Базу знаю, говорю с трудом</button><button type="button" data-v="2">Говорю, но с ошибками</button><button type="button" data-v="3">Хочу учиться и работать на английском</button></div></div>
       <div class="pq"><b>Зачем тебе английский?</b><div class="popts" data-q="goal"><button type="button" data-v="0">Переезд или учёба</button><button type="button" data-v="1">Работа</button><button type="button" data-v="2">Путешествия</button><button type="button" data-v="3">Для себя</button></div></div>
       <div class="presult" id="presult" aria-live="polite">
-        <div class="pr-empty"><svg class="ic"><use href="#i-mouse-pointer-2"/></svg>Выбери по одному ответу в каждом вопросе</div>
+        <div class="pr-empty"><svg class="ic"><use href="#i-mouse-pointer-2"/></svg>Выбери по одному ответу в каждом вопросе</div>
         <div class="pr-full" hidden>
           <span class="pr-lv" id="prLv">A0-A1</span>
           <div class="pr-txt"><b id="prHead"></b><ol id="prSteps"></ol></div>
-          <div class="pr-cta"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener"><span><span id="prBtn">Начать с A0-A1</span> · 30 €</span><svg class="ic"><use href="#i-arrow-right"/></svg></a><small>Все три уровня в одном платеже. Вырастешь до следующего без доплат.</small></div>
+          <div class="pr-cta"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener"><span><span id="prBtn">Начать с A0-A1</span> · 30 €</span><svg class="ic"><use href="#i-arrow-right"/></svg></a><small>Все три уровня в одном платеже. Вырастешь до следующего без доплат.</small></div>
         </div>
       </div>
     </div>
@@ -1500,51 +1570,51 @@ html:not(.gs) .rv.in{translate:0 0}
   <div class="wrap">
     <div class="sechead">
       <div class="ttl"><img class="obj hobj" src="media/o-coins.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Один платёж. <span class="or">Навсегда.</span></h2><p class="sub">Все уровни A0-C1</p></div>
-      <p class="lede">Подписки нет. Платишь один раз и открываешь все три уровня.</p>
+      <p class="lede">Подписки нет. Платишь один раз и открываешь все три уровня.</p>
     </div>
     <div class="divide rv" id="divide">
-      <div class="dv"><b>30 €</b><span>один раз</span></div>
+      <div class="dv"><b>30 €</b><span>один раз</span></div>
       <span class="op">÷</span>
-      <div class="dv"><b><span class="count" data-to="380">0</span>+</b><span>гайдов по грамматике и лексике</span></div>
+      <div class="dv"><b><span class="count" data-to="380">0</span>+</b><span>гайдов по грамматике и лексике</span></div>
       <span class="op">=</span>
-      <div class="dv hot"><b>&lt; 8 ¢</b><span>за один гайд, как этот</span></div>
+      <div class="dv hot"><b>&lt; 8 ¢</b><span>за один гайд, как этот</span></div>
     </div>
-    <p class="divnote">А если считать весь архив из <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов, меньше 5 центов за материал. И это за все три уровня сразу.</p>
+    <p class="divnote">А если считать весь архив из <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов, меньше 5 центов за материал. И это за все три уровня сразу.</p>
     <div class="pricewrap">
-      <div class="card price best rv"><span class="ribbon">A0 → C1</span><span class="lv">Dias English</span><span class="p">30 €</span><p style="color:#E6ECF6">один раз, доступ навсегда</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Дорожные карты A0-A1, A2-B1, B2-C1</li><li><svg class="ic"><use href="#i-check"/></svg><span><span class="hl-num">210+</span> гайдов по грамматике</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Словарь Lexika: <span class="hl-num">170+</span> гайдов с озвучкой</span></li><li><svg class="ic"><use href="#i-check"/></svg>Практика с ИИ в Gemini</li><li><svg class="ic"><use href="#i-check"/></svg>Трекер привычек, календарь, таймер</li><li><svg class="ic"><use href="#i-check"/></svg><span>Архив: <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов</span></li></ul><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить доступ · 30 €<svg class="ic"><use href="#i-infinity"/></svg></a><a class="waline light" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message-circle"/></svg>Оплата не проходит? Напиши в WhatsApp</a></div>
+      <div class="card price best rv"><span class="ribbon">A0 → C1</span><span class="lv">Dias English</span><span class="p">30 €</span><p style="color:#E6ECF6">один раз, доступ навсегда</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Дорожные карты A0-A1, A2-B1, B2-C1</li><li><svg class="ic"><use href="#i-check"/></svg><span><span class="hl-num">210+</span> гайдов по грамматике</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Словарь Lexika: <span class="hl-num">170+</span> гайдов с озвучкой</span></li><li><svg class="ic"><use href="#i-check"/></svg>Практика с ИИ в Gemini</li><li><svg class="ic"><use href="#i-check"/></svg>Трекер привычек, календарь, таймер</li><li><svg class="ic"><use href="#i-check"/></svg><span>Архив: <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов</span></li></ul><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить доступ · 30 €<svg class="ic"><use href="#i-infinity"/></svg></a><a class="waline light" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message-circle"/></svg>Оплата не проходит? Напиши в WhatsApp</a></div>
       <div class="faq">
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-timer"/></svg></span>У меня нет часа в день</summary><p>Можно по 30 минут. Карта не ломается, просто сроки становятся в 1,5-2 раза длиннее. Медленно, но по порядку, это всё равно быстрее, чем быстро и наугад.</p></details>
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-repeat"/></svg></span>Я уже начинал и бросал</summary><p>В неделе 5 дней учёбы, день практики и день отдыха. Календарь записей показывает сделанные дни, а не серию, которая сгорает. Отстал, растяни этап на неделю и продолжай с того же места.</p></details>
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-laptop"/></svg></span>Нужно ли платить за Notion?</summary><p>Нет. Хватает бесплатного Notion. Есть приложение для телефона и ноутбука.</p></details>
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-map"/></svg></span>С какого уровня начать?</summary><p>На карте A0-A1 первый шаг это тест на уровень. Если у тебя уверенный Elementary, карта подскажет перейти дальше.</p></details>
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-message-circle"/></svg></span>Есть ли преподаватель?</summary><p>Нет. Это самостоятельная платформа. Для разговорной практики карта советует раз в неделю говорить с живым собеседником или с ИИ.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-timer"/></svg></span>У меня нет часа в день</summary><p>Можно по 30 минут. Карта не ломается, просто сроки становятся в 1,5-2 раза длиннее. Медленно, но по порядку, это всё равно быстрее, чем быстро и наугад.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-repeat"/></svg></span>Я уже начинал и бросал</summary><p>В неделе 5 дней учёбы, день практики и день отдыха. Календарь записей показывает сделанные дни, а не серию, которая сгорает. Отстал, растяни этап на неделю и продолжай с того же места.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-laptop"/></svg></span>Нужно ли платить за Notion?</summary><p>Нет. Хватает бесплатного Notion. Есть приложение для телефона и ноутбука.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-map"/></svg></span>С какого уровня начать?</summary><p>На карте A0-A1 первый шаг это тест на уровень. Если у тебя уверенный Elementary, карта подскажет перейти дальше.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-message-circle"/></svg></span>Есть ли преподаватель?</summary><p>Нет. Это самостоятельная платформа. Для разговорной практики карта советует раз в неделю говорить с живым собеседником или с ИИ.</p></details>
         <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-file-text"/></svg></span>Всё официально?</summary><p>Да. Оплата по договору оферты. Ссылка на договор есть на главной странице уровня.</p></details>
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-credit-card"/></svg></span>Карта не проходит</summary><p>Напиши Диасу в <a href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener">WhatsApp</a>, подскажет, как оплатить.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-credit-card"/></svg></span>Карта не проходит</summary><p>Напиши Диасу в <a href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener">WhatsApp</a>, подскажет, как оплатить.</p></details>
       </div>
     </div>
 
     <h3 style="margin:56px 0 6px">Что будет через 5 минут после оплаты</h3>
-    <p class="mute">Никаких созвонов и ожидания группы. Начинаешь в тот же вечер.</p>
+    <p class="mute">Никаких созвонов и ожидания группы. Начинаешь в тот же вечер.</p>
     <ol class="after5">
-      <li class="card hov rv"><span class="n">1</span><svg class="ic"><use href="#i-credit-card"/></svg><b>Платишь 30 €</b><p>Один раз, на lava.top. Подписки нет, списаний потом тоже.</p></li>
-      <li class="card hov rv"><span class="n">2</span><svg class="ic"><use href="#i-lock-open"/></svg><b>Открываешь курс в Notion</b><p>Хватает бесплатного Notion. С телефона или ноутбука.</p></li>
-      <li class="card hov rv"><span class="n">3</span><svg class="ic"><use href="#i-compass"/></svg><b>Проходишь тест на уровень</b><p>Первый шаг карты. С алфавита начинать не придётся, если ты не с нуля.</p></li>
+      <li class="card hov rv"><span class="n">1</span><svg class="ic"><use href="#i-credit-card"/></svg><b>Платишь 30 €</b><p>Один раз, на lava.top. Подписки нет, списаний потом тоже.</p></li>
+      <li class="card hov rv"><span class="n">2</span><svg class="ic"><use href="#i-lock-open"/></svg><b>Открываешь курс в Notion</b><p>Хватает бесплатного Notion. С телефона или ноутбука.</p></li>
+      <li class="card hov rv"><span class="n">3</span><svg class="ic"><use href="#i-compass"/></svg><b>Проходишь тест на уровень</b><p>Первый шаг карты. С алфавита начинать не придётся, если ты не с нуля.</p></li>
       <li class="card hov rv"><span class="n">4</span><svg class="ic"><use href="#i-footprints"/></svg><b>Делаешь первый день</b><p>10 минут слов, 25-30 минут темы, 10-15 минут слушания. Ставишь первую галочку.</p></li>
     </ol>
 
     <div class="finalcta rv">
-      <figure><img loading="lazy" src="media/dias-IMG_1690.webp" width="900" height="1200" alt="Диас у Колизея в Риме вечером"></figure>
+      <figure><img loading="lazy" src="media/dias-IMG_2077.webp" width="1200" height="1600" alt="Диас с пакетами покупок на улице старого города"></figure>
       <div class="fc-txt">
         <h3>Помнишь <span lang="en">some advices</span>?</h3>
-        <p>Я сам написал это профессору в Риме. Потом собрал себе карту: что учить сегодня, что завтра, где проверить себя. Теперь она твоя.</p>
+        <p>Я сам написал это профессору в Риме. Потом собрал себе карту: что учить сегодня, что завтра, где проверить себя. Теперь она твоя.</p>
         <p class="fc-big">Ты только что закрыл одну тему из <span class="hl-num">210+</span>. Не останавливайся на ней.</p>
-        <div class="btns"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Открыть все уровни · 30 €<svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
-        <a class="waline" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message-circle"/></svg>Оплата не проходит? Напиши в WhatsApp</a>
+        <div class="btns"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Открыть все уровни · 30 €<svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+        <a class="waline" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message-circle"/></svg>Оплата не проходит? Напиши в WhatsApp</a>
       </div>
     </div>
   </div>
 </section>
-<div class="dock" id="dock" aria-hidden="true"><div class="wrap in"><div class="t"><b>30 €</b> Dias English A0-C1<br><span class="mute">один платёж, навсегда</span></div><a class="btn sm" tabindex="-1" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить<svg class="ic"><use href="#i-arrow-right"/></svg></a></div></div>
+<div class="dock" id="dock" aria-hidden="true"><div class="wrap in"><div class="t"><b>30 €</b> Dias English A0-C1<br><span class="mute">один платёж, навсегда</span></div><a class="btn sm" tabindex="-1" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить<svg class="ic"><use href="#i-arrow-right"/></svg></a></div></div>
 
 
 <svg class="mtn" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" style="height:140px;background:var(--bg)"><use href="#mtn"/></svg>
@@ -1572,13 +1642,25 @@ function pageInit(){
   var hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, enVoice = null;
   function pickVoice(){ try{ var v = speechSynthesis.getVoices(); enVoice = v.find(function(x){ return /^en(-|_)(US|GB)/i.test(x.lang); }) || v.find(function(x){ return /^en/i.test(x.lang); }) || null; }catch(e){} }
   if (hasTTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} } else document.documentElement.classList.add('nosay');
+  /* speaker buttons: small equalizer while the phrase plays (visual only, audio path unchanged) */
+  var EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+  function ensureEq(b){ if (b && !b.querySelector('.eq')) b.insertAdjacentHTML('beforeend', EQ); }
+  $$('.say').forEach(ensureEq);
+  var sayBtnNow = null;
+  function sayOff(b){ if (!b) return; b.classList.remove('on'); b.removeAttribute('aria-busy'); if (sayBtnNow === b) sayBtnNow = null; }
   function say(text, btn){
     if (!hasTTS || !text) return;
     try{
       speechSynthesis.cancel();
+      if (sayBtnNow && sayBtnNow !== btn) sayOff(sayBtnNow);
       var u = new SpeechSynthesisUtterance(text.replace(/_+/g,' ').replace(/Ø/g,''));
       u.lang = enVoice ? enVoice.lang : 'en-US'; u.rate = .92; if (enVoice) u.voice = enVoice;
-      if (btn){ btn.classList.add('on'); u.onend = u.onerror = function(){ btn.classList.remove('on'); }; }
+      if (btn){
+        ensureEq(btn); sayBtnNow = btn;
+        btn.classList.add('on'); btn.setAttribute('aria-busy', 'true');
+        u.onstart = function(){ if (sayBtnNow === btn) btn.classList.add('on'); };
+        u.onend = u.onerror = function(){ sayOff(btn); };
+      }
       speechSynthesis.speak(u);
     }catch(e){}
   }
@@ -1676,9 +1758,29 @@ function pageInit(){
   tw.addEventListener('click', function(e){ var b = e.target.closest('.say'); if (!b) return; var t = T[+b.closest('.tr').getAttribute('data-i')]; say(tMode==='plus' ? t[0] : t[2], b); });
 
   /* ladder */
-  var rungs = $$('#ladder .rung');
-  if (G) rungs.forEach(function(r,i){ ScrollTrigger.create({trigger:'#ladder', start:'top '+(78 - i*10)+'%', onEnter:function(){ r.classList.add('lit'); }, onLeaveBack:function(){ r.classList.remove('lit'); }}); });
-  else rungs.forEach(function(r){ r.classList.add('lit'); });
+  /* the connector line runs through the check circles and fills with scroll; each rung lights when the fill reaches it */
+  var rungs = $$('#ladder .rung'), lad = $('#ladder'), ladLine = $('#ladder .ladline'), ladFill = ladLine ? $('i', ladLine) : null, ladP = 1;
+  function placeLadLine(){
+    if (!ladLine || rungs.length < 2) return;
+    var lr = lad.getBoundingClientRect(), a = $('.chk', rungs[0]).getBoundingClientRect(), b = $('.chk', rungs[rungs.length-1]).getBoundingClientRect();
+    var ax = a.left + a.width/2 - lr.left, ay = a.top + a.height/2 - lr.top, bx = b.left + b.width/2 - lr.left, by = b.top + b.height/2 - lr.top;
+    var hor = Math.abs(by - ay) < 4;
+    ladLine.classList.toggle('v', !hor);
+    ladLine.style.left = (ax - (hor ? 0 : 1.5)) + 'px'; ladLine.style.top = (ay - (hor ? 1.5 : 0)) + 'px';
+    ladLine.style.width = hor ? (bx - ax) + 'px' : '3px'; ladLine.style.height = hor ? '3px' : (by - ay) + 'px';
+    drawLad(ladP);
+  }
+  function drawLad(p){
+    ladP = p;
+    if (ladFill) ladFill.style.transform = (ladLine.classList.contains('v') ? 'scaleY(' : 'scaleX(') + p.toFixed(4) + ')';
+    rungs.forEach(function(r,i){ r.classList.toggle('lit', p >= i/(rungs.length-1)*.97 + .02); });
+  }
+  placeLadLine();
+  window.addEventListener('resize', placeLadLine);
+  if (G){
+    ScrollTrigger.create({trigger:'#ladder', start:'top 80%', end:'top 40%', scrub:.6, onUpdate:function(st){ drawLad(st.progress); }, onRefresh:function(st){ placeLadLine(); drawLad(st.progress); }});
+    drawLad(0);
+  } else drawLad(1);
 
   /* stage: an apple -> apples -> bread */
   var sent = $('#sent'), stageCap = $('#stageCap'), stageStep = 0, stageTimer = null;
@@ -1729,7 +1831,13 @@ function pageInit(){
   $$('#stageSteps [data-s]').forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-s'); clearInterval(stageTimer); if (v === 'replay') playStage(); else renderStage(+v, true); }); });
   $('#stageSay').addEventListener('click', function(){ say(STAGES[stageStep].say, this); });
   var stageSeen = false; whenVisible($('#stage'), function(){ if (stageSeen || RM) return; stageSeen = true; playStage(); });
-  if (G) gsap.from('#etab tbody tr', {x:-30, duration:.5, stagger:.12, ease:'power2.out', scrollTrigger:{trigger:'#etab', start:'top 82%'}});
+  /* table: rows slide in, then the ticks and crosses pop in column by column */
+  $$('#etab td.y, #etab td.n').forEach(function(td){ td.innerHTML = '<span class="mk">' + td.innerHTML + '</span>'; });
+  if (G){
+    var etl = gsap.timeline({scrollTrigger:{trigger:'#etab', start:'top 82%', once:true}});
+    etl.from('#etab tbody tr', {x:-30, autoAlpha:0, duration:.55, stagger:.1, ease:'expo.out'})
+       .from('#etab .mk', {scale:.4, autoAlpha:0, duration:.45, ease:'back.out(2.4)', stagger:{each:.035, grid:[3,5], from:'start', axis:'x'}}, '-=.25');
+  }
 
   /* mini checks */
   $$('[data-mini]').forEach(function(m){
@@ -2078,23 +2186,62 @@ function pageInit(){
     }); });
   }
 
+  $$('.say').forEach(ensureEq);
+
   /* motion */
   if (G){
     if ($('#daybar')) gsap.from('#daybar i', {scaleX:0, duration:.7, stagger:.25, ease:'power2.out', scrollTrigger:{trigger:'#daybar', start:'top 88%'}});
     if ($('#week')) gsap.from('#week .wd2', {y:20, opacity:0, duration:.45, stagger:.07, ease:'back.out(1.8)', scrollTrigger:{trigger:'#week', start:'top 88%'}});
     if ($('#divide')) gsap.from('#divide > *', {y:18, opacity:0, duration:.5, stagger:.12, ease:'power2.out', scrollTrigger:{trigger:'#divide', start:'top 85%'}});
-    gsap.utils.toArray('.hobj, .objcard .obj, .rock').forEach(function(im){ gsap.fromTo(im, {y:24}, {y:-24, ease:'none', scrollTrigger:{trigger:im, start:'top bottom', end:'bottom top', scrub:true}}); });
-    gsap.from('.hero .dframe', {y:60, scale:.94, duration:1.1, ease:'power3.out', delay:.15});
-    gsap.from('.hero .ring', {scale:.6, rotation:-60, duration:1.2, ease:'back.out(1.6)', delay:.1});
-    gsap.from('#chat .msg', {y:24, scale:.92, duration:.5, stagger:.35, ease:'back.out(2)', scrollTrigger:{trigger:'#chat', start:'top 75%'}});
-    ScrollTrigger.batch('.rv', {start:'top 90%', once:true, onEnter:function(b){ gsap.from(b, {y:28, duration:.7, ease:'power3.out', stagger:.07}); }});
-    if (window.SplitText) $$('.split').forEach(function(h){
-      var st = new SplitText(h, {type:'words', wordsClass:'wd'});
+    var EASE = 'expo.out';
+    /* object parallax; heading objects sit right above the title on small screens, so they stay put there */
+    var wideMQ = window.matchMedia('(min-width:900px)').matches;
+    gsap.utils.toArray('.hobj, .objcard .obj, .rock').forEach(function(im){ if (!wideMQ && im.classList.contains('hobj')) return; gsap.fromTo(im, {y:24}, {y:-24, ease:'none', scrollTrigger:{trigger:im, start:'top bottom', end:'bottom top', scrub:true}}); });
+
+    /* headings: words rise out of a mask */
+    function splitWords(h){
+      if (!window.SplitText) return null;
+      var st = new SplitText(h, {type:'words', wordsClass:'wd', mask:'words'});
       $$('.wd', h).forEach(function(w){ w.style.display = 'inline-block'; });
-      gsap.from(st.words, {yPercent:55, rotation:4, duration:.7, ease:'back.out(2)', stagger:.05, scrollTrigger:{trigger:h, start:'top 88%'}});
+      return st.words;
+    }
+
+    /* hero: one timeline, title first, then the order card, photo and ring, then the side cards */
+    var heroWords = splitWords($('.hero h1'));
+    var htl = gsap.timeline({defaults:{duration:.9, ease:EASE}, delay:.1});
+    if (heroWords) htl.from(heroWords, {yPercent:110, stagger:.06}, 0);
+    htl.from('.hero .hcol-r .sub, .hero .hcol-r .lede', {autoAlpha:0, y:16, stagger:.08}, .3)
+       .from('#portrait', {autoAlpha:0, y:28}, '<.12')
+       .from('.hero .btns > *', {autoAlpha:0, y:14, stagger:.07, duration:.7}, '<.15')
+       .from('.hero .ring', {autoAlpha:0, scale:.72, rotation:-50, duration:1.2}, .15)
+       .from('.hero .dframe', {autoAlpha:0, y:48, duration:1.1}, .25)
+       .from('.hero .hcol-l > *', {autoAlpha:0, y:26, stagger:.09}, .55);
+    gsap.to('.hero .ring', {y:70, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.5}});
+
+    $$('.split').forEach(function(h){
+      if (h.closest('.hero')) return;
+      var w = splitWords(h); if (!w) return;
+      gsap.from(w, {yPercent:110, duration:.9, ease:EASE, stagger:.06, scrollTrigger:{trigger:h, start:'top 88%', once:true}});
     });
+
+    /* chat bubbles arrive one by one */
+    gsap.from('#chat .msg', {autoAlpha:0, y:18, scale:.96, duration:.6, stagger:.3, ease:EASE, scrollTrigger:{trigger:'#chat', start:'top 75%', once:true}});
+
+    /* photos of Dias: clip reveal of the whole frame, the picture itself is never scaled or cut */
+    $$('.aphoto, .finalcta figure').forEach(function(f){
+      gsap.fromTo(f, {clipPath:'inset(14% 8% 14% 8% round 8px)', autoAlpha:0}, {clipPath:'inset(0% 0% 0% 0% round 0px)', autoAlpha:1, duration:1.2, ease:EASE, clearProps:'clipPath', scrollTrigger:{trigger:f, start:'top 86%', once:true}});
+    });
+
+    /* everything else: hidden until it scrolls in, then rises in small batches */
+    var revs = $$('.rv, #route .stop').filter(function(el){ return !el.closest('.hero') && !el.matches('.aphoto'); });
+    gsap.set(revs, {autoAlpha:0, y:32});
+    ScrollTrigger.batch(revs, {start:'top 92%', once:true, onEnter:function(b){ gsap.to(b, {autoAlpha:1, y:0, duration:.85, ease:EASE, stagger:.08, overwrite:true}); }});
+    function sweep(){ revs.forEach(function(el){ if (+gsap.getProperty(el, 'autoAlpha') < 1 && !gsap.isTweening(el) && el.getBoundingClientRect().top < innerHeight * .92) gsap.to(el, {autoAlpha:1, y:0, duration:.6, ease:EASE}); }); }
+    ScrollTrigger.addEventListener('refresh', sweep);
     window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+    var rfT = null;
+    $$('main img[loading="lazy"]').forEach(function(im){ if (!im.complete) im.addEventListener('load', function(){ clearTimeout(rfT); rfT = setTimeout(function(){ ScrollTrigger.refresh(); }, 200); }); });
   } else if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
     $$('.rv').forEach(function(el){ io.observe(el); });
