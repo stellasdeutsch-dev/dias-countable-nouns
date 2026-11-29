@@ -763,6 +763,94 @@ h1 .sl,h2 .sl{color:var(--sl)}
 footer .in>span{color:var(--mute)}
 .objcard .obj.tall{width:24%;right:6%;bottom:-4%}
 .catobj .obj.tall{width:22%}
+/* ad: day, week, inside */
+.daybar{display:flex;gap:4px;height:14px;margin-top:22px;border-radius:8px;overflow:hidden}
+.daybar i{display:block;height:100%;transform-origin:left center}
+.daybar .d1{flex:10;background:var(--or)}.daybar .d2{flex:28;background:var(--navy)}.daybar .d3{flex:12;background:var(--sl)}
+.daylegend{display:grid;gap:12px;margin-top:14px}
+@media (min-width:760px){.daylegend{grid-template-columns:10fr 14fr 11fr}}
+.dl{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.dl b{font-family:var(--f-h);font-size:24px;font-weight:400;color:var(--navy)}
+.dl p{font-size:14px;color:var(--ink2);margin-top:2px}
+.dl:nth-child(1) .it{background:#FFF0E3;color:var(--ord)}.dl:nth-child(2) .it{background:var(--navy);color:#fff}.dl:nth-child(3) .it{background:var(--sll);color:var(--sld)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.wd2{background:#fff;border-radius:8px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 4px;text-align:center;transition:translate .25s ease}
+.wd2:hover{translate:0 -3px}
+.wd2 span{font-weight:700;color:var(--navy)}
+.wd2 .ic{width:22px;height:22px;color:var(--sld)}
+.wd2 small{font-size:12px;color:var(--mute)}
+.wd2.pr{background:var(--or)}.wd2.pr span,.wd2.pr .ic,.wd2.pr small{color:#fff}
+.wd2.rs{background:var(--sl)}.wd2.rs span,.wd2.rs .ic,.wd2.rs small{color:#fff}
+@media (max-width:520px){.wd2 small{display:none}.week{gap:5px}}
+.weeknote{display:flex;gap:12px;align-items:flex-start;margin-top:16px;color:var(--ink2)}
+.weeknote .ic{width:22px;height:22px;color:var(--ok);flex:none;margin-top:2px}
+.inside .card{display:flex;flex-direction:column;gap:10px}
+.inside h4{margin:0;font-family:var(--f-h);font-weight:400;font-size:22px;color:var(--navy);line-height:1.2}
+.inside p{color:var(--ink2);font-size:15px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pchips span{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);color:var(--navy);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;transition:background-color .2s,color .2s}
+.pchips span:hover{background:var(--or);color:#fff}
+.pchips .ic{width:14px;height:14px}
+.plist{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.plist li{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--navy)}
+.plist li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
+/* ad: pick quiz */
+.spick{display:grid;gap:22px;padding:28px}
+.pq b{display:block;font-size:18px;color:var(--navy);margin-bottom:12px}
+.popts{display:flex;flex-wrap:wrap;gap:8px}
+.popts button{min-height:46px;padding:0 18px;border-radius:999px;background:var(--bg2);color:var(--navy);font-weight:600;font-size:15px;line-height:1.2;text-align:center;transition:background-color .2s,color .2s,translate .2s}
+.popts button:hover{background:var(--sll);translate:0 -2px}
+.popts button.on{background:var(--navy);color:#fff}
+.presult{border-radius:8px;background:var(--bg2);padding:20px;min-height:96px;display:grid;align-items:center}
+.pr-empty[hidden],.pr-full[hidden]{display:none!important}
+.pr-empty{display:flex;gap:10px;align-items:center;color:var(--mute)}
+.pr-empty .ic{width:20px;height:20px}
+.pr-full{display:grid;gap:18px;align-items:center}
+@media (min-width:900px){.pr-full{grid-template-columns:auto 1fr auto}}
+.pr-lv{font-family:var(--f-h);font-size:44px;color:#fff;background:var(--or);border-radius:8px;padding:14px 20px;text-align:center;line-height:1}
+.pr-txt b{font-size:18px;color:var(--navy)}
+.pr-txt ol{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.pr-txt li{margin:4px 0}
+.pr-cta{display:grid;gap:8px;justify-items:start}
+@media (max-width:899px){.pr-cta{justify-items:stretch}.pr-cta .btn{width:100%;padding:0 20px}}
+@media (max-width:640px){.sechead .ttl .hobj{position:static;display:block;width:110px;margin:0 0 4px auto}.sechead:has(.hobj)>.lede{padding-top:0}}
+.pr-cta small{color:var(--mute);font-size:13px;max-width:300px}
+/* ad: price extras */
+.divide{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;margin:6px 0 10px}
+.dv{background:#fff;border-radius:8px;box-shadow:var(--sh);padding:18px 22px;text-align:center;min-width:150px;display:grid;gap:4px;transition:translate .25s ease}
+.dv:hover{translate:0 -3px}
+.dv b{font-family:var(--f-h);font-weight:400;font-size:44px;line-height:1;color:var(--navy)}
+.dv>span{font-size:14px;color:var(--mute)}
+.dv.hot{background:var(--or)}.dv.hot b,.dv.hot>span{color:#fff}
+.divide .op{font-family:var(--f-h);font-size:40px;color:var(--sl)}
+@media (max-width:640px){.divide{flex-direction:column;gap:6px}.dv{width:100%;max-width:340px}.divide .op{line-height:1}}
+.divnote{text-align:center;color:var(--ink2);max-width:640px;margin:0 auto 30px}
+.waline{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sld);margin-top:12px;transition:color .2s}
+.waline:hover{color:var(--ord)}
+.waline .ic{width:18px;height:18px}
+.waline.light{color:#E6ECF6;justify-content:center}.waline.light:hover{color:#fff}
+.price.best .btn{margin-top:auto}
+.after5{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+@media (min-width:640px){.after5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.after5{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.after5 li{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px}
+.after5 .n{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:var(--bg2);color:var(--navy);display:grid;place-items:center;font-weight:700;line-height:1}
+.after5 .ic{width:30px;height:30px;color:var(--ord)}
+.after5 b{font-size:17px;color:var(--navy)}
+.after5 p{font-size:14px;color:var(--ink2)}
+.finalcta{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-radius:8px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:var(--sh2)}
+@media (min-width:860px){.finalcta{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.finalcta figure{margin:0;min-height:320px}
+.finalcta img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
+@media (max-width:859px){.finalcta figure{aspect-ratio:4/3}}
+@media (min-width:600px) and (max-width:859px){.finalcta figure{aspect-ratio:16/9}}
+.fc-txt{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+@media (min-width:860px){.fc-txt{padding:48px}}
+.fc-txt h3{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.fc-txt p{color:#D5DCEB}
+.fc-txt .fc-big{font-size:20px;color:#fff;font-weight:600}
+.fc-txt .hl-num{color:#FFC48E}
+.fc-txt .waline{color:#C9D3E6}.fc-txt .waline:hover{color:#fff}
 
 /* reveal fallback */
 .rv{transition:translate .6s ease}
@@ -865,6 +953,32 @@ html:not(.gs) .rv.in{translate:0 0}
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-car-taxi-front" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
+<symbol id="i-hotel" viewBox="0 0 24 24"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+<symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></symbol>
+<symbol id="i-podcast" viewBox="0 0 24 24"><path d="M16.85 18.58a9 9 0 1 0-9.7 0"/><path d="M8 14a5 5 0 1 1 8 0"/><circle cx="12" cy="11" r="1"/><path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol id="i-lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol>
+<symbol id="i-receipt-text" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
+<symbol id="i-chart-no-axes-column-increasing" viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></symbol>
 
 <symbol id="mtn" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
 <polygon points="0,260 0,170 120,92 210,150 330,54 440,140 560,70 690,160 800,84 930,150 1050,46 1180,140 1300,88 1440,160 1440,260" fill="#DCE4EF"/>
@@ -1273,6 +1387,36 @@ html:not(.gs) .rv.in{translate:0 0}
       <div class="card stat hov rv"><b><span class="count" data-to="30">0</span> €</b><span>один раз, доступ навсегда</span></div>
     </div>
 
+    <h3 style="margin:48px 0 6px">Тебе больше не надо решать, что учить сегодня</h3>
+    <p class="mute">Открываешь карту, а там уже написано. Карта рассчитана на 45-60 минут в день, и каждый день из трёх кусков.</p>
+    <div class="daybar" id="daybar" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+    <div class="daylegend">
+      <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-book-open"/></svg></span><div><b>10 минут</b><p>слова по темам, с картинками и озвучкой</p></div></div>
+      <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-puzzle"/></svg></span><div><b>25-30 минут</b><p>одна тема грамматики, как эта про countable</p></div></div>
+      <div class="card dl hov rv"><span class="it"><svg class="ic"><use href="#i-headphones"/></svg></span><div><b>10-15 минут</b><p>слушание: видео, подкаст или диалог по уровню</p></div></div>
+    </div>
+    <div class="week" id="week">
+      <div class="wd2"><span>Пн</span><svg class="ic"><use href="#i-book-open"/></svg><small>учёба</small></div>
+      <div class="wd2"><span>Вт</span><svg class="ic"><use href="#i-book-open"/></svg><small>учёба</small></div>
+      <div class="wd2"><span>Ср</span><svg class="ic"><use href="#i-book-open"/></svg><small>учёба</small></div>
+      <div class="wd2"><span>Чт</span><svg class="ic"><use href="#i-book-open"/></svg><small>учёба</small></div>
+      <div class="wd2"><span>Пт</span><svg class="ic"><use href="#i-book-open"/></svg><small>учёба</small></div>
+      <div class="wd2 pr"><span>Сб</span><svg class="ic"><use href="#i-mic"/></svg><small>практика</small></div>
+      <div class="wd2 rs"><span>Вс</span><svg class="ic"><use href="#i-moon"/></svg><small>отдых</small></div>
+    </div>
+    <p class="weeknote"><svg class="ic"><use href="#i-sprout"/></svg><span>5 дней учёбы, 1 день практики, 1 день отдыха. Отдых стоит в плане, так что выходной это не срыв. Отстал, растяни этап на неделю, карта от этого не ломается.</span></p>
+
+    <h3 style="margin:48px 0 6px">Что ещё внутри, кроме гайдов</h3>
+    <p class="mute">Всё, что обычно ищешь по десяти вкладкам, лежит на странице уровня.</p>
+    <div class="grid g3 inside" style="margin-top:18px">
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-message-circle"/></svg></span><h4>Gemini: ситуации для разговора</h4><p>Диалоги, которые разыгрываешь вслух, в том числе с ИИ. Никто не смотрит, ошибаться можно.</p><div class="pchips"><span><svg class="ic"><use href="#i-shopping-cart"/></svg>магазин</span><span><svg class="ic"><use href="#i-receipt-text"/></svg>касса</span><span><svg class="ic"><use href="#i-utensils"/></svg>ресторан</span><span><svg class="ic"><use href="#i-car-taxi-front"/></svg>такси</span><span><svg class="ic"><use href="#i-plane"/></svg>аэропорт</span><span><svg class="ic"><use href="#i-hotel"/></svg>отель</span><span><svg class="ic"><use href="#i-stethoscope"/></svg>врач</span><span><svg class="ic"><use href="#i-pill"/></svg>аптека</span><span><svg class="ic"><use href="#i-landmark"/></svg>банк</span><span><svg class="ic"><use href="#i-undo-2"/></svg>возврат товара</span></div></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-notebook-pen"/></svg></span><h4>Lexika: слова по темам</h4><p>Greetings, Family, Food, Jobs, Travel. Слова с картинками, а не список по алфавиту.</p><ul class="plist"><li>200 слов, которые нужно знать</li><li>100 самых употребляемых глаголов</li><li>120 фраз уровня Elementary</li><li>1000 слов</li></ul></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-mic"/></svg></span><h4>Навыки, которые обычно пропускают</h4><p>Их нет в большинстве приложений, а в разговоре они решают всё.</p><div class="pchips"><span>произношение через shadowing</span><span>запись себя</span><span>стратегии</span><span>диалог</span><span>медиация</span><span>лестница письма</span></div></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-tv"/></svg></span><h4>Подборка по твоему уровню</h4><p>Не надо гуглить, что посмотреть на A2. Уже собрано.</p><div class="pchips"><span><svg class="ic"><use href="#i-play"/></svg>YouTube</span><span><svg class="ic"><use href="#i-podcast"/></svg>подкасты</span><span><svg class="ic"><use href="#i-tv"/></svg>мультфильмы</span><span><svg class="ic"><use href="#i-smartphone"/></svg>приложения</span><span><svg class="ic"><use href="#i-book-open"/></svg>тексты и рассказы</span><span><svg class="ic"><use href="#i-headphones"/></svg>listening-тренажёры</span><span><svg class="ic"><use href="#i-users"/></svg>диалоги</span></div></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-badge-check"/></svg></span><h4>Тесты и чек-лист "Я могу"</h4><p>Тест на уровень и тест на подтверждение A1. На каждой контрольной точке тест и чек-лист: этап закрыт, а не "вроде выучил".</p></div>
+      <div class="card hov rv"><span class="it"><svg class="ic"><use href="#i-chart-no-axes-column-increasing"/></svg></span><h4>Трекеры и бонусы</h4><p>Прямо на странице уровня: заметки, таймер, прогресс-бар, трекер привычек и календарь записей. Плюс отдельная база бонусов на каждом уровне.</p></div>
+    </div>
+
     <h3 style="margin:48px 0 6px">А это uncountable</h3>
     <p class="mute">То, что не посчитаешь штуками, но получаешь вместе с курсом.</p>
     <div class="grid g3" style="margin-top:18px">
@@ -1331,26 +1475,72 @@ html:not(.gs) .rv.in{translate:0 0}
   </div>
 </section>
 
+<section class="sec ad" id="s-pick" data-name="С чего начать" style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="ttl"><h2 class="split">С чего начнёшь <span class="or">ты</span></h2><p class="sub">Два вопроса, десять секунд</p></div>
+      <p class="lede">Нажми, что про тебя, и посмотри, куда тебя поставит карта.</p>
+    </div>
+    <div class="spick card">
+      <div class="pq"><b>Что сейчас с английским?</b><div class="popts" data-q="lvl"><button type="button" data-v="0">Почти с нуля</button><button type="button" data-v="1">Базу знаю, говорю с трудом</button><button type="button" data-v="2">Говорю, но с ошибками</button><button type="button" data-v="3">Хочу учиться и работать на английском</button></div></div>
+      <div class="pq"><b>Зачем тебе английский?</b><div class="popts" data-q="goal"><button type="button" data-v="0">Переезд или учёба</button><button type="button" data-v="1">Работа</button><button type="button" data-v="2">Путешествия</button><button type="button" data-v="3">Для себя</button></div></div>
+      <div class="presult" id="presult" aria-live="polite">
+        <div class="pr-empty"><svg class="ic"><use href="#i-mouse-pointer-2"/></svg>Выбери по одному ответу в каждом вопросе</div>
+        <div class="pr-full" hidden>
+          <span class="pr-lv" id="prLv">A0-A1</span>
+          <div class="pr-txt"><b id="prHead"></b><ol id="prSteps"></ol></div>
+          <div class="pr-cta"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener"><span><span id="prBtn">Начать с A0-A1</span> · 30 €</span><svg class="ic"><use href="#i-arrow-right"/></svg></a><small>Все три уровня в одном платеже. Вырастешь до следующего без доплат.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec ad" id="s-price" data-name="Цена" style="padding-top:0">
   <div class="wrap">
     <div class="sechead">
       <div class="ttl"><img class="obj hobj" src="media/o-coins.webp" alt="" loading="lazy" decoding="async"><h2 class="split">Один платёж. <span class="or">Навсегда.</span></h2><p class="sub">Все уровни A0-C1</p></div>
       <p class="lede">Подписки нет. Платишь один раз и открываешь все три уровня.</p>
     </div>
+    <div class="divide rv" id="divide">
+      <div class="dv"><b>30 €</b><span>один раз</span></div>
+      <span class="op">÷</span>
+      <div class="dv"><b><span class="count" data-to="380">0</span>+</b><span>гайдов по грамматике и лексике</span></div>
+      <span class="op">=</span>
+      <div class="dv hot"><b>&lt; 8 ¢</b><span>за один гайд, как этот</span></div>
+    </div>
+    <p class="divnote">А если считать весь архив из <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов, меньше 5 центов за материал. И это за все три уровня сразу.</p>
     <div class="pricewrap">
-      <div class="card price best rv"><span class="ribbon">A0 → C1</span><span class="lv">Dias English</span><span class="p">30 €</span><p style="color:#E6ECF6">один раз, доступ навсегда</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Дорожные карты A0-A1, A2-B1, B2-C1</li><li><svg class="ic"><use href="#i-check"/></svg><span><span class="hl-num">210+</span> гайдов по грамматике</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Словарь Lexika: <span class="hl-num">170+</span> гайдов с озвучкой</span></li><li><svg class="ic"><use href="#i-check"/></svg>Практика с ИИ в Gemini</li><li><svg class="ic"><use href="#i-check"/></svg>Трекер привычек, календарь, таймер</li><li><svg class="ic"><use href="#i-check"/></svg><span>Архив: <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов</span></li></ul><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить доступ · 30 €<svg class="ic"><use href="#i-infinity"/></svg></a></div>
+      <div class="card price best rv"><span class="ribbon">A0 → C1</span><span class="lv">Dias English</span><span class="p">30 €</span><p style="color:#E6ECF6">один раз, доступ навсегда</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Дорожные карты A0-A1, A2-B1, B2-C1</li><li><svg class="ic"><use href="#i-check"/></svg><span><span class="hl-num">210+</span> гайдов по грамматике</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Словарь Lexika: <span class="hl-num">170+</span> гайдов с озвучкой</span></li><li><svg class="ic"><use href="#i-check"/></svg>Практика с ИИ в Gemini</li><li><svg class="ic"><use href="#i-check"/></svg>Трекер привычек, календарь, таймер</li><li><svg class="ic"><use href="#i-check"/></svg><span>Архив: <span class="hl-num">700+</span> книг, фильмов, аудио и экзаменов</span></li></ul><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Купить доступ · 30 €<svg class="ic"><use href="#i-infinity"/></svg></a><a class="waline light" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message-circle"/></svg>Оплата не проходит? Напиши в WhatsApp</a></div>
       <div class="faq">
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-credit-card"/></svg></span>Сколько стоит?</summary><p>30 € один раз. Подписки нет. Доступ навсегда ко всем уровням от A0 до C1.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-timer"/></svg></span>У меня нет часа в день</summary><p>Можно по 30 минут. Карта не ломается, просто сроки становятся в 1,5-2 раза длиннее. Медленно, но по порядку, это всё равно быстрее, чем быстро и наугад.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-repeat"/></svg></span>Я уже начинал и бросал</summary><p>В неделе 5 дней учёбы, день практики и день отдыха. Календарь записей показывает сделанные дни, а не серию, которая сгорает. Отстал, растяни этап на неделю и продолжай с того же места.</p></details>
         <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-laptop"/></svg></span>Нужно ли платить за Notion?</summary><p>Нет. Хватает бесплатного Notion. Есть приложение для телефона и ноутбука.</p></details>
         <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-map"/></svg></span>С какого уровня начать?</summary><p>На карте A0-A1 первый шаг это тест на уровень. Если у тебя уверенный Elementary, карта подскажет перейти дальше.</p></details>
-        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-hourglass"/></svg></span>Сколько времени в день?</summary><p>Карта рассчитана на 45-60 минут, 5 дней в неделю. Можно и по 30 минут, тогда сроки растянутся.</p></details>
         <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-message-circle"/></svg></span>Есть ли преподаватель?</summary><p>Нет. Это самостоятельная платформа. Для разговорной практики карта советует раз в неделю говорить с живым собеседником или с ИИ.</p></details>
         <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-file-text"/></svg></span>Всё официально?</summary><p>Да. Оплата по договору оферты. Ссылка на договор есть на главной странице уровня.</p></details>
+        <details class="card rv"><summary><span class="it"><svg class="ic"><use href="#i-credit-card"/></svg></span>Карта не проходит</summary><p>Напиши Диасу в <a href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener">WhatsApp</a>, подскажет, как оплатить.</p></details>
       </div>
     </div>
-    <div class="ctaband rv" style="margin-top:28px">
-      <div><h3>Начни сегодня</h3><p style="color:#E6ECF6;margin-top:6px">Через месяц <span lang="en">some advice</span> будет вылетать само, без перепроверки.</p></div>
-      <a class="btn dark" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener"><svg class="ic"><use href="#i-infinity"/></svg>Купить доступ · 30 €</a>
+
+    <h3 style="margin:56px 0 6px">Что будет через 5 минут после оплаты</h3>
+    <p class="mute">Никаких созвонов и ожидания группы. Начинаешь в тот же вечер.</p>
+    <ol class="after5">
+      <li class="card hov rv"><span class="n">1</span><svg class="ic"><use href="#i-credit-card"/></svg><b>Платишь 30 €</b><p>Один раз, на lava.top. Подписки нет, списаний потом тоже.</p></li>
+      <li class="card hov rv"><span class="n">2</span><svg class="ic"><use href="#i-lock-open"/></svg><b>Открываешь курс в Notion</b><p>Хватает бесплатного Notion. С телефона или ноутбука.</p></li>
+      <li class="card hov rv"><span class="n">3</span><svg class="ic"><use href="#i-compass"/></svg><b>Проходишь тест на уровень</b><p>Первый шаг карты. С алфавита начинать не придётся, если ты не с нуля.</p></li>
+      <li class="card hov rv"><span class="n">4</span><svg class="ic"><use href="#i-footprints"/></svg><b>Делаешь первый день</b><p>10 минут слов, 25-30 минут темы, 10-15 минут слушания. Ставишь первую галочку.</p></li>
+    </ol>
+
+    <div class="finalcta rv">
+      <figure><img loading="lazy" src="media/dias-IMG_1690.webp" width="900" height="1200" alt="Диас у Колизея в Риме вечером"></figure>
+      <div class="fc-txt">
+        <h3>Помнишь <span lang="en">some advices</span>?</h3>
+        <p>Я сам написал это профессору в Риме. Потом собрал себе карту: что учить сегодня, что завтра, где проверить себя. Теперь она твоя.</p>
+        <p class="fc-big">Ты только что закрыл одну тему из <span class="hl-num">210+</span>. Не останавливайся на ней.</p>
+        <div class="btns"><a class="btn" href="https://app.lava.top/products/2c950aa0-d8be-4317-8f39-0f9b4016f5da" target="_blank" rel="noopener">Открыть все уровни · 30 €<svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+        <a class="waline" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message-circle"/></svg>Оплата не проходит? Напиши в WhatsApp</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1862,8 +2052,37 @@ function pageInit(){
     else { v.poster = v.getAttribute('data-poster'); v.src = v.getAttribute('data-src'); }
   });
 
+  /* ad: pick your start */
+  var pick = $('.spick');
+  if (pick){
+    var ans = {lvl:null, goal:null};
+    var LV = [
+      {lv:'A0-A1', btn:'Начать с A0-A1', head:'Карта A0-A1. База A0 примерно за 6 недель, дальше A1.', s:['Тест на уровень, первый шаг карты','Алфавит, to be, порядок слов, числа и время','"200 слов, которые нужно знать"']},
+      {lv:'A1', btn:'Начать с A1', head:'Карта A0-A1, но не с алфавита. Сначала проверь, где ты.', s:['Тест на подтверждение A1','Артикли, Present Simple и Continuous, can, Past Simple, going to','"120 фраз уровня Elementary"']},
+      {lv:'A2-B1', btn:'Начать с A2-B1', head:'Карта A2-B1. Отдельные разделы Reading, Listening, Speaking и Writing.', s:['Present Perfect, модальные, сравнения, условные 0 типа','Лестница письма: пишешь по ступенькам','Трекер привычек и календарь записей на странице уровня']},
+      {lv:'B2-C1', btn:'Начать с B2-C1', head:'Карта B2-C1: учёба, работа и споры на английском.', s:['Грамматика B2 и C1','Лексика продвинутого уровня','Четыре навыка отдельными страницами']}
+    ];
+    var GO = ['Gemini: аэропорт, отель, банк и врач, разыграть вслух','Lexika: тема Jobs и "100 самых употребляемых глаголов"','Gemini: такси, ресторан, отель и возврат товара','Подборка по уровню: мультфильмы, подкасты и рассказы'];
+    var render = function(){
+      if (ans.lvl === null || ans.goal === null) return;
+      var r = LV[ans.lvl], full = $('.pr-full', pick);
+      $('#prLv').textContent = r.lv; $('#prHead').textContent = r.head; $('#prBtn').textContent = r.btn;
+      $('#prSteps').innerHTML = r.s.concat(['Первым откроешь: ' + GO[ans.goal]]).map(function(t){ return '<li>' + t + '</li>'; }).join('');
+      $('.pr-empty', pick).hidden = true; var first = full.hidden; full.hidden = false;
+      if (G && !RM) gsap.from(first ? full : '#prLv, #prSteps li', {y:14, opacity:0, duration:.45, stagger:.06, ease:'power2.out'});
+    };
+    $$('.popts', pick).forEach(function(g){ g.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      $$('button', g).forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      ans[g.getAttribute('data-q')] = +b.getAttribute('data-v'); render();
+    }); });
+  }
+
   /* motion */
   if (G){
+    if ($('#daybar')) gsap.from('#daybar i', {scaleX:0, duration:.7, stagger:.25, ease:'power2.out', scrollTrigger:{trigger:'#daybar', start:'top 88%'}});
+    if ($('#week')) gsap.from('#week .wd2', {y:20, opacity:0, duration:.45, stagger:.07, ease:'back.out(1.8)', scrollTrigger:{trigger:'#week', start:'top 88%'}});
+    if ($('#divide')) gsap.from('#divide > *', {y:18, opacity:0, duration:.5, stagger:.12, ease:'power2.out', scrollTrigger:{trigger:'#divide', start:'top 85%'}});
     gsap.utils.toArray('.hobj, .objcard .obj, .rock').forEach(function(im){ gsap.fromTo(im, {y:24}, {y:-24, ease:'none', scrollTrigger:{trigger:im, start:'top bottom', end:'bottom top', scrub:true}}); });
     gsap.from('.hero .dframe', {y:60, scale:.94, duration:1.1, ease:'power3.out', delay:.15});
     gsap.from('.hero .ring', {scale:.6, rotation:-60, duration:1.2, ease:'back.out(1.6)', delay:.1});
